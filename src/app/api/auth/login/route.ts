@@ -9,7 +9,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "Request origin not allowed." }, { status: 403 });
   }
   const key = `login:${clientIp(request)}`;
-  const limit = hitRateLimit(key, 8, 10 * 60 * 1000);
+  const limit = await hitRateLimit(key, 8, 10 * 60 * 1000);
   if (!limit.allowed) {
     const minutes = Math.max(1, Math.ceil(limit.retryAfterSec / 60));
     return Response.json(
@@ -29,13 +29,13 @@ export async function POST(request: Request) {
     return Response.json({ error: firstIssue(parsed.error) }, { status: 400 });
   }
 
-  const user = authenticate(parsed.data.username, parsed.data.password);
+  const user = await authenticate(parsed.data.username, parsed.data.password);
   if (!user) {
     await new Promise((resolve) => setTimeout(resolve, 350));
     return Response.json({ error: "Incorrect username or password." }, { status: 401 });
   }
 
   await createSession(user.id);
-  resetRateLimit(key);
+  await resetRateLimit(key);
   return Response.json({ ok: true, username: user.username });
 }

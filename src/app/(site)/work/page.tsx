@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   description: "Selected app, web and design system projects — case studies, process and outcomes.",
 };
 
-export default function WorkPage() {
-  const projects = listProjects();
+export default async function WorkPage() {
+  const projects = await listProjects();
 
   return (
     <div className="relative pt-[72px]">

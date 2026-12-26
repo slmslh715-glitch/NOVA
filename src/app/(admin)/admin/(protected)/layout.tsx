@@ -9,8 +9,8 @@ export default async function AdminProtectedLayout({ children }: { children: Rea
   const user = await getSessionUser();
   if (!user) redirect("/admin/login");
 
-  const stats = getDashboardStats();
-  const settings = getSettings();
+  const stats = await getDashboardStats();
+  const settings = await getSettings();
 
   return (
     <AdminShell username={user.username} brand={settings.brandName} unread={stats.unread}>

@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
-import { getDb } from "./db";
+import { get, run } from "./db";
 import { hashPassword, verifyPassword } from "./password";
 
 const COOKIE_NAME = "nova_session";
@@ -9,13 +9,8 @@ const DUMMY_HASH = hashPassword("timing-equalizer-not-a-real-password");
 
 export type AdminUser = { id: number; username: string };
 
-type Row = Record<string, unknown>;
-
-export function authenticate(username: string, password: string): AdminUser | null {
-  const db = getDb();
-  const row = db
-    .prepare("SELECT id, username, password_hash FROM users WHERE username = ?")
-    .get(username) as Row | undefined;
+export async function authenticate(username: string, password: string): Promise<AdminUser | null> {
+  const row = await get("SELECT id, username, password_hash FROM users WHERE username = ?", [username]);
   if (!row) {
     verifyPassword(password, DUMMY_HASH);
     return null;
@@ -25,16 +20,15 @@ export function authenticate(username: string, password: string): AdminUser | nu
 }
 
 export async function createSession(userId: number): Promise<void> {
-  const db = getDb();
   const token = randomBytes(32).toString("hex");
   const expiresAt = Date.now() + SESSION_TTL_MS;
-  db.prepare("INSERT INTO sessions (token, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)").run(
+  await run("INSERT INTO sessions (token, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)", [
     token,
     userId,
     expiresAt,
     Date.now(),
-  );
-  db.prepare("DELETE FROM sessions WHERE expires_at < ?").run(Date.now());
+  ]);
+  await run("DELETE FROM sessions WHERE expires_at < ?", [Date.now()]);
 
   const store = await cookies();
   store.set(COOKIE_NAME, token, {
@@ -50,16 +44,14 @@ export async function getSessionUser(): Promise<AdminUser | null> {
   const store = await cookies();
   const token = store.get(COOKIE_NAME)?.value;
   if (!token) return null;
-  const db = getDb();
-  const row = db
-    .prepare(
-      `SELECT u.id AS id, u.username AS username, s.expires_at AS expires_at
-       FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?`,
-    )
-    .get(token) as Row | undefined;
+  const row = await get(
+    `SELECT u.id AS id, u.username AS username, s.expires_at AS expires_at
+     FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ?`,
+    [token],
+  );
   if (!row) return null;
   if (Number(row.expires_at) < Date.now()) {
-    db.prepare("DELETE FROM sessions WHERE token = ?").run(token);
+    await run("DELETE FROM sessions WHERE token = ?", [token]);
     return null;
   }
   return { id: Number(row.id), username: String(row.username) };
@@ -69,7 +61,7 @@ export async function destroySession(): Promise<void> {
   const store = await cookies();
   const token = store.get(COOKIE_NAME)?.value;
   if (token) {
-    getDb().prepare("DELETE FROM sessions WHERE token = ?").run(token);
+    await run("DELETE FROM sessions WHERE token = ?", [token]);
   }
   store.delete(COOKIE_NAME);
 }
@@ -98,12 +90,16 @@ export async function requireApiAdmin(
   return { user };
 }
 
-export function changePassword(userId: number, newPassword: string): void {
-  getDb().prepare("UPDATE users SET password_hash = ? WHERE id = ?").run(hashPassword(newPassword), userId);
+export async function changePassword(userId: number, newPassword: string): Promise<void> {
+  await run("UPDATE users SET password_hash = ? WHERE id = ?", [hashPassword(newPassword), userId]);
 }
 
-export function verifyCurrentPassword(userId: number, password: string): boolean {
-  const row = getDb().prepare("SELECT password_hash FROM users WHERE id = ?").get(userId) as Row | undefined;
+export async function verifyCurrentPassword(userId: number, password: string): Promise<boolean> {
+  const row = await get("SELECT password_hash FROM users WHERE id = ?", [userId]);
   if (!row) return false;
   return verifyPassword(password, String(row.password_hash));
+}
+
+export async function revokeUserSessions(userId: number): Promise<void> {
+  await run("DELETE FROM sessions WHERE user_id = ?", [userId]);
 }

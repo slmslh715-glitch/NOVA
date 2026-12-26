@@ -6,7 +6,8 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = { title: "New project" };
 
-export default function AdminNewProjectPage() {
-  const categories = Array.from(new Set(listProjects({ includeDrafts: true }).map((p) => p.category))).filter(Boolean);
+export default async function AdminNewProjectPage() {
+  const projects = await listProjects({ includeDrafts: true });
+  const categories = Array.from(new Set(projects.map((p) => p.category))).filter(Boolean);
   return <ProjectForm mode="create" categories={categories} />;
 }

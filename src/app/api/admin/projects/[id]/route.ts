@@ -16,7 +16,7 @@ export async function PATCH(request: Request, ctx: { params: Promise<{ id: strin
   const { id: rawId } = await ctx.params;
   const id = parseId(rawId);
   if (!id) return Response.json({ error: "Project not found." }, { status: 404 });
-  if (!getProjectById(id)) return Response.json({ error: "Project not found." }, { status: 404 });
+  if (!(await getProjectById(id))) return Response.json({ error: "Project not found." }, { status: 404 });
 
   let body: unknown;
   try {
@@ -30,7 +30,7 @@ export async function PATCH(request: Request, ctx: { params: Promise<{ id: strin
   }
   const data = parsed.data;
   const slug = slugify(data.slug || data.title);
-  const project = updateProject(id, { ...data, slug });
+  const project = await updateProject(id, { ...data, slug });
   return Response.json({ project });
 }
 
@@ -40,7 +40,7 @@ export async function DELETE(request: Request, ctx: { params: Promise<{ id: stri
   const { id: rawId } = await ctx.params;
   const id = parseId(rawId);
   if (!id) return Response.json({ error: "Project not found." }, { status: 404 });
-  const deleted = deleteProject(id);
+  const deleted = await deleteProject(id);
   if (!deleted) return Response.json({ error: "Project not found." }, { status: 404 });
   return Response.json({ ok: true });
 }

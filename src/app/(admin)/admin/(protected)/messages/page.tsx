@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = { title: "Messages" };
 
-export default function AdminMessagesPage() {
-  const messages = listMessages();
+export default async function AdminMessagesPage() {
+  const messages = await listMessages();
   return <MessagesPanel messages={messages} />;
 }

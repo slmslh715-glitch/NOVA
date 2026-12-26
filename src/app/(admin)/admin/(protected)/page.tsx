@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Overview" };
 
 export default async function AdminOverviewPage() {
   const user = await getSessionUser();
-  const stats = getDashboardStats();
+  const stats = await getDashboardStats();
 
   const counts = stats.viewsByDay.map((d) => d.count);
   const views14 = counts.reduce((sum, c) => sum + c, 0);

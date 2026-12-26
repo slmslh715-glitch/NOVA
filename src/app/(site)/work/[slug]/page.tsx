@@ -13,7 +13,7 @@ type Params = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await getProjectBySlug(slug);
   if (!project) return { title: "Project not found" };
   return {
     title: project.title,
@@ -24,10 +24,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function ProjectPage({ params }: Params) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await getProjectBySlug(slug);
   if (!project) notFound();
 
-  const next = getNextProject(project.slug);
+  const next = await getNextProject(project.slug);
   const facts = [
     { label: "Client", value: project.client },
     { label: "Role", value: project.role },

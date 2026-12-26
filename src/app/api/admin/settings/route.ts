@@ -19,7 +19,7 @@ export async function PATCH(request: Request) {
     return Response.json({ error: "Invalid request." }, { status: 400 });
   }
 
-  const current = getSettings();
+  const current = await getSettings();
   const incomingSocials =
     typeof body.socials === "object" && body.socials !== null ? (body.socials as Record<string, unknown>) : {};
   const next = normalizeSettings({
@@ -40,6 +40,6 @@ export async function PATCH(request: Request) {
     }
   }
 
-  const saved = saveSettings(next);
+  const saved = await saveSettings(next);
   return Response.json({ settings: saved });
 }

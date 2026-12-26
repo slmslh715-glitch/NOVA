@@ -18,6 +18,6 @@ export async function POST(request: Request) {
   if (!parsed.success) {
     return Response.json({ error: firstIssue(parsed.error) }, { status: 400 });
   }
-  reorderProjects(parsed.data.ids);
+  await reorderProjects(parsed.data.ids);
   return Response.json({ ok: true });
 }

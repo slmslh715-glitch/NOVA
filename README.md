@@ -2,9 +2,9 @@
 
 Personal portfolio site for showcasing app and web UI design work, with a private admin dashboard for publishing projects, reading inquiries and editing site content.
 
-- **Public site** — dark, cinematic single-page experience (custom WebGL-free canvas orb, Unbounded + Space Grotesk, scroll-reveal motion, filterable work grid, case-study pages, contact form).
-- **Admin console** — dashboard with views chart, project CRUD with image uploads, drag-free reorder, messages inbox, site settings and password change.
-- **Stack** — Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · SQLite (`node:sqlite`) · Zod. No external services required.
+- **Public site** — dark, cinematic single-page experience (canvas orb, Unbounded + Space Grotesk, scroll-reveal motion, filterable work grid, case-study pages, contact form).
+- **Admin console** — dashboard with views chart, project CRUD with image uploads, reorder, messages inbox, site settings and password change.
+- **Stack** — Next.js 16 (App Router) · React 19 · Tailwind CSS 4 · libSQL (local SQLite file in dev, Turso in production) · Vercel Blob for uploads in production · Zod.
 
 ## Run locally
 
@@ -13,38 +13,59 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000 for the public site and http://localhost:3000/admin for the console.
+Open http://localhost:3000 for the public site and http://localhost:3000/admin for the console. No accounts or cloud services are needed locally: the database is `data/nova.db`, uploads go to `data/uploads/`.
 
-## Production
-
-```bash
-npm run build
-npm start
-```
-
-Other scripts: `npm run lint`, `npm run typecheck`.
+Other scripts: `npm run lint`, `npm run typecheck`, `npm run build && npm start`.
 
 ## Admin login
 
-The admin account is seeded from `.env.local` on first run:
+The admin account is seeded on first run from `.env.local` (or from the hosting environment variables):
 
-| Variable         | Default            |
-| ---------------- | ------------------ |
-| `ADMIN_USERNAME` | `admin`            |
-| `ADMIN_PASSWORD` | `nova-admin-2026`  |
+| Variable         | Default           |
+| ---------------- | ----------------- |
+| `ADMIN_USERNAME` | `admin`           |
+| `ADMIN_PASSWORD` | `nova-admin-2026` |
 
 Sign in at `/admin/login`, then **change the password right away** from **Settings → Security**. Changing it in the console stores a salted scrypt hash in the database; the env values are only used when no password has been set yet.
 
-Optional: `DATA_DIR` overrides where SQLite and uploads live (defaults to `./data`).
+## Deploy on Vercel (free, $0)
 
-## Data
+The site is server-rendered (admin, API routes, database, uploads), so it runs on Vercel's free Hobby plan with two free add-ons: **Turso** (cloud SQLite database) and **Vercel Blob** (image storage). The code already supports them — no code changes needed.
 
-Everything persists on disk under `data/` (git-ignored):
+| Service      | Free allowance (Hobby)                                    |
+| ------------ | --------------------------------------------------------- |
+| Vercel       | Hobby plan — no card required                             |
+| Turso        | 100 databases, 5 GB storage, 500M row reads / 10M writes per month |
+| Vercel Blob  | 1 GB storage, 10 GB data transfer per month               |
 
-- `data/nova.db` — SQLite database (WAL mode): projects, messages, site settings, daily view counts, admin credentials.
+1. **Create the database (Turso)** — sign up at https://turso.tech with GitHub, create a database (any region close to your visitors), then copy its **Database URL** (`libsql://…`) and create an **auth token**. Keep both for step 2.
+2. **Import the project (Vercel)** — sign up at https://vercel.com with GitHub, choose **Add New → Project**, and import `slmslh715-glitch/NOVA`.
+3. **Environment variables** — in the import screen (or Project → Settings → Environment Variables) add:
+   - `TURSO_DATABASE_URL` — the `libsql://…` URL from step 1
+   - `TURSO_AUTH_TOKEN` — the token from step 1
+   - `ADMIN_USERNAME` — e.g. `admin`
+   - `ADMIN_PASSWORD` — choose a strong password now (used to seed the admin account on first run)
+   - `NEXT_PUBLIC_SITE_URL` — optional, e.g. `https://your-project.vercel.app` (used for social preview links)
+4. Click **Deploy**. The first request creates the tables, seeds the demo projects and the admin account into Turso.
+5. **Image uploads (Vercel Blob)** — in the project go to **Storage → Create → Blob**, connect it to the project (this adds `BLOB_READ_WRITE_TOKEN` automatically), then redeploy from **Deployments → ⋯ → Redeploy** so the upload route picks up the token. Without it, uploads fail on Vercel.
+6. Open `https://<your-project>.vercel.app/admin/login` and sign in with the `ADMIN_USERNAME` / `ADMIN_PASSWORD` you set. Change the content from the console — it now lives in Turso, so it is the same for every visitor.
+
+Notes:
+
+- In production the code refuses to start without `TURSO_DATABASE_URL` (serverless disks are not persistent, so a local file would lose data).
+- To back up the cloud database, use the Turso dashboard/CLI (`turso db dump`); images live in the Vercel Blob store.
+- A custom domain can be added under Vercel → Settings → Domains. Free `.vercel.app` domain works out of the box.
+
+## Data (local development)
+
+`data/` is git-ignored:
+
+- `data/nova.db` — SQLite database (WAL mode): projects, messages, site settings, daily view counts, admin credentials, sessions, rate limits.
 - `data/uploads/` — images uploaded from the console, served from `/media/<file>`.
 
-Back up by copying the `data/` folder. Delete `data/nova.db*` to reset to the seeded demo content.
+In production these are replaced by Turso (`TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN`) and Vercel Blob (`BLOB_READ_WRITE_TOKEN`). `DATA_DIR` can override where the local files live.
+
+Delete `data/nova.db*` to reset local content to the seeded demo projects.
 
 ## Using the admin
 
@@ -55,7 +76,7 @@ Back up by copying the `data/` folder. Delete `data/nova.db*` to reset to the se
 
 ## Stability notes
 
-- SQLite runs in WAL mode with a busy timeout, and multi-statement writes are wrapped in `BEGIN IMMEDIATE` transactions, so concurrent readers and writers don't trip over each other.
-- Login attempts and contact submissions are rate-limited per IP inside the database (persists across restarts and works across multiple processes).
+- Database access goes through one async libSQL client; multi-statement writes (`reorder`, view tracking, seeding) are atomic batches, and seeding is idempotent so concurrent cold starts cannot duplicate content.
+- Login attempts and contact submissions are rate-limited per IP inside the database (works across serverless instances).
 - Mutating admin endpoints check same-origin, require the httpOnly session cookie, and validate every payload server-side with Zod.
-- Uploads are validated by magic bytes (not extension), size-capped, stored under random UUID names and served with `X-Content-Type-Options: nosniff`.
+- Uploads are validated by magic bytes (not extension), size-capped, stored under random UUID names, and on Blob served with `X-Content-Type-Options: nosniff` from the media/local route.

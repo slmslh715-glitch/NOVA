@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   const ip = clientIp(request);
-  const limit = hitRateLimit(`contact:${ip}`, 6, 10 * 60 * 1000);
+  const limit = await hitRateLimit(`contact:${ip}`, 6, 10 * 60 * 1000);
   if (!limit.allowed) {
     return Response.json(
       { error: "Too many messages sent. Please try again in a few minutes." },
@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     return Response.json({ error: firstIssue(parsed.error) }, { status: 400 });
   }
 
-  const message = createMessage({
+  const message = await createMessage({
     name: parsed.data.name,
     email: parsed.data.email,
     company: parsed.data.company ?? "",

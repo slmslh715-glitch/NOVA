@@ -14,7 +14,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
   const { id: rawId } = await ctx.params;
   const id = parseId(rawId);
   if (!id) return Response.json({ error: "Project not found." }, { status: 404 });
-  if (!getProjectById(id)) return Response.json({ error: "Project not found." }, { status: 404 });
+  if (!(await getProjectById(id))) return Response.json({ error: "Project not found." }, { status: 404 });
 
   let body: { published?: unknown; featured?: unknown };
   try {
@@ -30,6 +30,6 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
     return Response.json({ error: "Nothing to update." }, { status: 400 });
   }
 
-  const project = setProjectFlags(id, flags);
+  const project = await setProjectFlags(id, flags);
   return Response.json({ project });
 }

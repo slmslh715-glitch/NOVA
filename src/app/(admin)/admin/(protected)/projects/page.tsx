@@ -6,8 +6,9 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = { title: "Projects" };
 
-export default function AdminProjectsPage() {
-  const rows: AdminProjectRow[] = listProjects({ includeDrafts: true }).map((p) => ({
+export default async function AdminProjectsPage() {
+  const projects = await listProjects({ includeDrafts: true });
+  const rows: AdminProjectRow[] = projects.map((p) => ({
     id: p.id,
     slug: p.slug,
     title: p.title,

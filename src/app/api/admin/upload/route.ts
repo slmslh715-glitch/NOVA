@@ -1,8 +1,5 @@
-import { randomUUID } from "node:crypto";
-import { writeFile } from "node:fs/promises";
-import path from "node:path";
 import { requireApiAdmin } from "@/lib/auth";
-import { UPLOADS_DIR } from "@/lib/db";
+import { saveImage } from "@/lib/storage";
 
 export const runtime = "nodejs";
 
@@ -60,9 +57,7 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     }
-    const name = `${randomUUID()}.${kind.ext}`;
-    await writeFile(path.join(/*turbopackIgnore: true*/ UPLOADS_DIR, name), buf);
-    urls.push(`/media/${name}`);
+    urls.push(await saveImage(buf, kind.ext));
   }
 
   if (!urls.length) {

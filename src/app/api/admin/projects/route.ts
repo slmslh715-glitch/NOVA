@@ -8,7 +8,7 @@ export const runtime = "nodejs";
 export async function GET(request: Request) {
   const auth = await requireApiAdmin(request);
   if (auth.error) return auth.error;
-  return Response.json({ projects: listProjects({ includeDrafts: true }) });
+  return Response.json({ projects: await listProjects({ includeDrafts: true }) });
 }
 
 export async function POST(request: Request) {
@@ -29,6 +29,6 @@ export async function POST(request: Request) {
   if (!data.title || !data.slug) data.slug = slugify(data.slug || data.title);
   if (!data.slug) data.slug = slugify(data.title);
 
-  const project = createProject({ ...data, slug: data.slug });
+  const project = await createProject({ ...data, slug: data.slug });
   return Response.json({ project }, { status: 201 });
 }

@@ -12,9 +12,9 @@ import { getSettings, listProjects } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
-export default function HomePage() {
-  const settings = getSettings();
-  const projects = listProjects();
+export default async function HomePage() {
+  const settings = await getSettings();
+  const projects = await listProjects();
   const socials = activeSocials(settings);
 
   return (

@@ -4,8 +4,8 @@ import { getSettings } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
-  const settings = getSettings();
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const settings = await getSettings();
   return (
     <div className="grain relative flex min-h-dvh flex-col overflow-x-clip">
       <Nav brand={settings.brandName} />
