@@ -1,0 +1,20 @@
+import { redirect } from "next/navigation";
+import { AdminShell } from "@/components/admin/AdminShell";
+import { getSessionUser } from "@/lib/auth";
+import { getDashboardStats, getSettings } from "@/lib/queries";
+
+export const dynamic = "force-dynamic";
+
+export default async function AdminProtectedLayout({ children }: { children: React.ReactNode }) {
+  const user = await getSessionUser();
+  if (!user) redirect("/admin/login");
+
+  const stats = getDashboardStats();
+  const settings = getSettings();
+
+  return (
+    <AdminShell username={user.username} brand={settings.brandName} unread={stats.unread}>
+      {children}
+    </AdminShell>
+  );
+}

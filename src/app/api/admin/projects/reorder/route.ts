@@ -1,0 +1,23 @@
+import { requireApiAdmin } from "@/lib/auth";
+import { reorderProjects } from "@/lib/queries";
+import { firstIssue, reorderSchema } from "@/lib/validation";
+
+export const runtime = "nodejs";
+
+export async function POST(request: Request) {
+  const auth = await requireApiAdmin(request);
+  if (auth.error) return auth.error;
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return Response.json({ error: "Invalid request." }, { status: 400 });
+  }
+  const parsed = reorderSchema.safeParse(body);
+  if (!parsed.success) {
+    return Response.json({ error: firstIssue(parsed.error) }, { status: 400 });
+  }
+  reorderProjects(parsed.data.ids);
+  return Response.json({ ok: true });
+}
