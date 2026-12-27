@@ -9,7 +9,7 @@ import {
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { hashPassword } from "./password";
+import { hashPassword, verifyPassword } from "./password";
 import { DEFAULT_SETTINGS } from "./settings";
 
 const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), "data");
@@ -149,14 +149,28 @@ export async function batch(statements: InStatement[], mode: "read" | "write" = 
 }
 
 async function seed(client: Client): Promise<void> {
-  const users = await client.execute("SELECT COUNT(*) AS c FROM users");
-  if (Number(users.rows[0]?.c ?? 0) === 0) {
-    const username = process.env.ADMIN_USERNAME || "admin";
-    const password = process.env.ADMIN_PASSWORD || "nova-admin-2026";
+  const envUsername = process.env.ADMIN_USERNAME;
+  const envPassword = process.env.ADMIN_PASSWORD;
+  const users = await client.execute("SELECT id, username, password_hash FROM users ORDER BY id LIMIT 1");
+  if (users.rows.length === 0) {
     await client.execute({
       sql: "INSERT OR IGNORE INTO users (username, password_hash, created_at) VALUES (?, ?, ?)",
-      args: [username, hashPassword(password), new Date().toISOString()],
+      args: [envUsername || "admin", hashPassword(envPassword || "nova-admin-2026"), new Date().toISOString()],
     });
+  } else if (envUsername && envPassword) {
+    // Env credentials stay authoritative until the password is changed in the console.
+    const customized = await client.execute("SELECT value FROM settings WHERE key = 'admin_customized'");
+    const row = users.rows[0];
+    if (
+      customized.rows.length === 0 &&
+      (String(row.username) !== envUsername || !verifyPassword(envPassword, String(row.password_hash)))
+    ) {
+      await client.execute({
+        sql: "UPDATE users SET username = ?, password_hash = ? WHERE id = ?",
+        args: [envUsername, hashPassword(envPassword), row.id],
+      });
+      await client.execute("DELETE FROM sessions");
+    }
   }
 
   const seeded = await client.execute("SELECT value FROM settings WHERE key = 'seeded'");

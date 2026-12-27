@@ -92,6 +92,9 @@ export async function requireApiAdmin(
 
 export async function changePassword(userId: number, newPassword: string): Promise<void> {
   await run("UPDATE users SET password_hash = ? WHERE id = ?", [hashPassword(newPassword), userId]);
+  await run(
+    "INSERT INTO settings (key, value) VALUES ('admin_customized', '1') ON CONFLICT(key) DO UPDATE SET value = '1'",
+  );
 }
 
 export async function verifyCurrentPassword(userId: number, password: string): Promise<boolean> {

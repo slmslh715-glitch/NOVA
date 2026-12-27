@@ -26,7 +26,7 @@ The admin account is seeded on first run from `.env.local` (or from the hosting 
 | `ADMIN_USERNAME` | `admin`           |
 | `ADMIN_PASSWORD` | `nova-admin-2026` |
 
-Sign in at `/admin/login`, then **change the password right away** from **Settings → Security**. Changing it in the console stores a salted scrypt hash in the database; the env values are only used when no password has been set yet.
+Sign in at `/admin/login`, then **change the password right away** from **Settings → Security**. The env values are re-applied on every startup (so editing them on Vercel and redeploying updates the login), until you change the password from the console — from then on the console password is stored as a salted scrypt hash in the database and takes priority over the env values.
 
 ## Deploy on Vercel (free, $0)
 
