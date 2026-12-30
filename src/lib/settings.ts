@@ -16,6 +16,7 @@ export type Settings = {
     dribbble: string;
     x: string;
     instagram: string;
+    facebook: string;
   };
   stats: StatItem[];
 };
@@ -37,6 +38,7 @@ export const DEFAULT_SETTINGS: Settings = {
     dribbble: "https://dribbble.com/",
     x: "",
     instagram: "",
+    facebook: "",
   },
   stats: [
     { value: "24", label: "Projects shipped" },
@@ -80,6 +82,7 @@ export function normalizeSettings(input: unknown): Settings {
       dribbble: str(socials.dribbble, "", 200),
       x: str(socials.x, "", 200),
       instagram: str(socials.instagram, "", 200),
+      facebook: str(socials.facebook, "", 200),
     },
     stats,
   };

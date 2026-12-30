@@ -6,6 +6,7 @@ export const SOCIAL_META: Array<{ key: keyof Settings["socials"]; label: string;
   { key: "dribbble", label: "Dribbble", code: "DR" },
   { key: "x", label: "X", code: "X" },
   { key: "instagram", label: "Instagram", code: "IG" },
+  { key: "facebook", label: "Facebook", code: "FB" },
 ];
 
 export function activeSocials(settings: Settings) {

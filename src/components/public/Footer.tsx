@@ -56,11 +56,6 @@ export function Footer({ settings }: { settings: Settings }) {
                   Contact
                 </Link>
               </li>
-              <li>
-                <Link href="/admin/login" className="text-mute/70 transition-colors hover:text-white">
-                  Admin
-                </Link>
-              </li>
             </ul>
           </div>
 

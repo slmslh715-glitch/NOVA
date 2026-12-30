@@ -32,7 +32,7 @@ export async function PATCH(request: Request) {
   if (!isEmail(next.email)) {
     return Response.json({ error: "Enter a valid contact email address." }, { status: 400 });
   }
-  const socialKeys: Array<keyof Settings["socials"]> = ["github", "linkedin", "dribbble", "x", "instagram"];
+  const socialKeys: Array<keyof Settings["socials"]> = ["github", "linkedin", "dribbble", "x", "instagram", "facebook"];
   for (const key of socialKeys) {
     const value = next.socials[key];
     if (value && !isHttpUrl(value)) {

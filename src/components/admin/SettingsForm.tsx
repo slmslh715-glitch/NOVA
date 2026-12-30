@@ -24,6 +24,7 @@ const SOCIAL_FIELDS: Array<{ key: keyof Settings["socials"]; label: string; plac
   { key: "dribbble", label: "Dribbble", placeholder: "https://dribbble.com/yourname" },
   { key: "x", label: "X (Twitter)", placeholder: "https://x.com/yourname" },
   { key: "instagram", label: "Instagram", placeholder: "https://instagram.com/yourname" },
+  { key: "facebook", label: "Facebook", placeholder: "https://facebook.com/yourname" },
 ];
 
 export function SettingsForm({ settings }: { settings: Settings }) {
