@@ -97,7 +97,7 @@ export function GalleryEditor({
         onDrop={onDrop}
         className={cn("rounded-2xl transition-all", dragging && "bg-beam/[0.05] ring-2 ring-beam/30 ring-offset-4 ring-offset-bg")}
       >
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <ul className="grid grid-cols-2 gap-3">
           {value.map((src, i) => (
             <li
               key={`${src}-${i}`}
@@ -113,7 +113,7 @@ export function GalleryEditor({
                 onClick={() => removeAt(i)}
                 aria-label={`Remove image ${i + 1}`}
                 title="Remove"
-                className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/65 text-white transition-colors hover:border-danger/50 hover:bg-danger/80"
+                className="absolute right-2 top-2 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/65 text-white transition-colors hover:border-danger/50 hover:bg-danger/80"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -123,7 +123,7 @@ export function GalleryEditor({
                   onClick={() => moveAt(i, -1)}
                   disabled={i === 0}
                   aria-label={`Move image ${i + 1} earlier`}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-black/55 text-white transition-colors hover:bg-black/80 disabled:opacity-30"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg bg-black/55 text-white transition-colors hover:bg-black/80 disabled:opacity-30"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -132,7 +132,7 @@ export function GalleryEditor({
                   onClick={() => moveAt(i, 1)}
                   disabled={i === value.length - 1}
                   aria-label={`Move image ${i + 1} later`}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-black/55 text-white transition-colors hover:bg-black/80 disabled:opacity-30"
+                  className="flex h-10 w-10 items-center justify-center rounded-lg bg-black/55 text-white transition-colors hover:bg-black/80 disabled:opacity-30"
                 >
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </button>

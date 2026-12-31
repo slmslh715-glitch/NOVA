@@ -92,7 +92,7 @@ export function Nav({ brand }: { brand: string }) {
         )}
       >
         <nav className="shell flex h-[72px] items-center justify-between" aria-label="Main">
-          <Link href="/" className="group flex items-center gap-2.5" aria-label={`${brand} — home`}>
+          <Link href="/" className="group flex min-h-[40px] items-center gap-2.5" aria-label={`${brand} — home`}>
             <span className="relative flex h-7 w-7 items-center justify-center" aria-hidden="true">
               <span className="absolute inset-0 rounded-full border border-white/20 transition-transform duration-500 group-hover:rotate-90" />
               <span className="h-2.5 w-2.5 rounded-full bg-beam shadow-[0_0_14px_rgba(76,141,255,0.9)]" />
@@ -108,7 +108,7 @@ export function Nav({ brand }: { brand: string }) {
                   {link.anchor ? (
                     <a
                       href={linkHref(link.anchor)}
-                      className="relative text-[14px] text-mute transition-colors duration-200 hover:text-white"
+                      className="relative inline-flex min-h-[40px] min-w-[40px] items-center justify-center text-[14px] text-mute transition-colors duration-200 hover:text-white"
                     >
                       {link.label}
                     </a>
@@ -116,7 +116,7 @@ export function Nav({ brand }: { brand: string }) {
                     <Link
                       href={link.href}
                       className={cn(
-                        "relative text-[14px] transition-colors duration-200 hover:text-white",
+                        "relative inline-flex min-h-[40px] min-w-[40px] items-center justify-center text-[14px] transition-colors duration-200 hover:text-white",
                         isActive("") ? "text-beam-soft" : "text-mute",
                       )}
                     >
@@ -160,7 +160,7 @@ export function Nav({ brand }: { brand: string }) {
           aria-label="Menu"
         >
           <div className="shell flex h-[72px] items-center justify-between">
-            <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
+            <Link href="/" className="flex min-h-[40px] items-center gap-2.5" onClick={() => setOpen(false)}>
               <span className="relative flex h-7 w-7 items-center justify-center" aria-hidden="true">
                 <span className="absolute inset-0 rounded-full border border-white/20" />
                 <span className="h-2.5 w-2.5 rounded-full bg-beam shadow-[0_0_14px_rgba(76,141,255,0.9)]" />

@@ -14,7 +14,7 @@ export function Footer({ settings }: { settings: Settings }) {
       <div className="shell relative">
         <div className="grid gap-12 py-16 md:grid-cols-12 md:py-20">
           <div className="md:col-span-5">
-            <Link href="/" className="inline-flex items-center gap-2.5" aria-label={`${settings.brandName} — home`}>
+            <Link href="/" className="inline-flex min-h-[40px] items-center gap-2.5" aria-label={`${settings.brandName} — home`}>
               <span className="relative flex h-7 w-7 items-center justify-center" aria-hidden="true">
                 <span className="absolute inset-0 rounded-full border border-white/20" />
                 <span className="h-2.5 w-2.5 rounded-full bg-beam shadow-[0_0_14px_rgba(76,141,255,0.9)]" />
@@ -26,7 +26,7 @@ export function Footer({ settings }: { settings: Settings }) {
             </p>
             <a
               href={`mailto:${settings.email}`}
-              className="mt-6 inline-flex items-center gap-2 font-display text-lg font-medium text-white transition-colors hover:text-beam-soft sm:text-xl"
+              className="mt-6 inline-flex min-h-[40px] items-center gap-2 font-display text-lg font-medium text-white transition-colors hover:text-beam-soft sm:text-xl"
             >
               {settings.email}
               <ArrowUpRight className="h-4 w-4 text-beam" aria-hidden="true" />
@@ -35,24 +35,24 @@ export function Footer({ settings }: { settings: Settings }) {
 
           <div className="md:col-span-3 md:col-start-7">
             <p className="eyebrow mb-5">Explore</p>
-            <ul className="space-y-3 text-[15px]">
+            <ul className="text-[15px]">
               <li>
-                <Link href="/work" className="text-mute transition-colors hover:text-white">
+                <Link href="/work" className="inline-flex min-h-[40px] items-center text-mute transition-colors hover:text-white">
                   All work
                 </Link>
               </li>
               <li>
-                <Link href="/#services" className="text-mute transition-colors hover:text-white">
+                <Link href="/#services" className="inline-flex min-h-[40px] items-center text-mute transition-colors hover:text-white">
                   Services
                 </Link>
               </li>
               <li>
-                <Link href="/#about" className="text-mute transition-colors hover:text-white">
+                <Link href="/#about" className="inline-flex min-h-[40px] items-center text-mute transition-colors hover:text-white">
                   About
                 </Link>
               </li>
               <li>
-                <Link href="/#contact" className="text-mute transition-colors hover:text-white">
+                <Link href="/#contact" className="inline-flex min-h-[40px] items-center text-mute transition-colors hover:text-white">
                   Contact
                 </Link>
               </li>
@@ -62,14 +62,14 @@ export function Footer({ settings }: { settings: Settings }) {
           <div className="md:col-span-3">
             <p className="eyebrow mb-5">Elsewhere</p>
             {socials.length ? (
-              <ul className="space-y-3 text-[15px]">
+              <ul className="text-[15px]">
                 {socials.map((s) => (
                   <li key={s.key}>
                     <a
                       href={settings.socials[s.key]}
                       target="_blank"
                       rel="noopener noreferrer me"
-                      className="inline-flex items-center gap-1.5 text-mute transition-colors hover:text-white"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 text-mute transition-colors hover:text-white"
                     >
                       {s.label}
                       <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />
@@ -99,7 +99,7 @@ export function Footer({ settings }: { settings: Settings }) {
             </span>
             <a
               href="#top"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-mute transition hover:border-white/25 hover:text-white"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-white/10 px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-mute transition hover:border-white/25 hover:text-white"
               aria-label="Back to top"
             >
               Top

@@ -90,7 +90,7 @@ export function ImageUploader({
               type="button"
               onClick={() => inputRef.current?.click()}
               disabled={uploading}
-              className="btn btn-ghost !min-h-[36px] !px-3.5 !py-2 !text-[12.5px]"
+              className="btn btn-ghost !min-h-[40px] !px-3.5 !py-2 !text-[12.5px]"
             >
               {uploading ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -106,7 +106,7 @@ export function ImageUploader({
                 setError(null);
               }}
               disabled={uploading}
-              className="btn btn-danger !min-h-[36px] !px-3.5 !py-2 !text-[12.5px]"
+              className="btn btn-danger !min-h-[40px] !px-3.5 !py-2 !text-[12.5px]"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
               Remove

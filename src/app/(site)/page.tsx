@@ -145,7 +145,7 @@ export default async function HomePage() {
                         href={settings.socials[s.key]}
                         target="_blank"
                         rel="noopener noreferrer me"
-                        className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.1] px-3.5 py-2 text-[13px] text-mute transition hover:border-white/25 hover:text-white"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-white/[0.1] px-3.5 py-2 text-[13px] text-mute transition hover:border-white/25 hover:text-white"
                       >
                         {s.label}
                         <ArrowUpRight className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />

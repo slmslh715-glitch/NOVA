@@ -154,7 +154,7 @@ export default async function AdminOverviewPage() {
             </div>
             <Link
               href="/admin/messages"
-              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-beam-soft transition-colors hover:text-white"
+              className="inline-flex min-h-[40px] items-center gap-1.5 text-[13px] font-medium text-beam-soft transition-colors hover:text-white"
             >
               All messages
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -212,7 +212,7 @@ export default async function AdminOverviewPage() {
             </div>
             <Link
               href="/admin/projects"
-              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-beam-soft transition-colors hover:text-white"
+              className="inline-flex min-h-[40px] items-center gap-1.5 text-[13px] font-medium text-beam-soft transition-colors hover:text-white"
             >
               Manage
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

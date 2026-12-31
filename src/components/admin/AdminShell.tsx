@@ -215,7 +215,7 @@ export function AdminShell({
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[252px] flex-col border-r border-white/[0.07] bg-[#070910]/95 lg:flex">
         <div className="flex h-[72px] shrink-0 items-center px-6">
-          <Link href="/admin" aria-label={`${brand} admin — overview`}>
+          <Link href="/admin" aria-label={`${brand} admin — overview`} className="inline-flex min-h-[40px] items-center">
             <BrandMark brand={brand} />
           </Link>
         </div>
@@ -240,7 +240,7 @@ export function AdminShell({
           >
             <Menu className="h-5 w-5" aria-hidden="true" />
           </button>
-          <Link href="/admin" className="flex items-center gap-2.5 pl-1" aria-label={`${brand} admin — overview`}>
+          <Link href="/admin" className="flex min-h-[40px] items-center gap-2.5 pl-1" aria-label={`${brand} admin — overview`}>
             <span className="font-display text-[14px] font-bold tracking-[0.14em] text-white">{brand}</span>
             <span className="rounded-full border border-white/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.16em] text-mute">
               Console

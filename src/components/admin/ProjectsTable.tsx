@@ -194,7 +194,7 @@ export function ProjectsTable({ projects }: { projects: AdminProjectRow[] }) {
               onClick={() => setFilter(f.key)}
               aria-pressed={filter === f.key}
               className={cn(
-                "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[12.5px] transition-colors",
+                "inline-flex min-h-[40px] items-center gap-2 rounded-full border px-3.5 py-1.5 text-[12.5px] transition-colors",
                 filter === f.key
                   ? "border-beam/40 bg-beam/[0.15] text-white"
                   : "border-white/10 text-mute hover:border-white/20 hover:text-white",
@@ -306,7 +306,7 @@ export function ProjectsTable({ projects }: { projects: AdminProjectRow[] }) {
                           disabled={fullIndex <= 0 || reordering || Boolean(query.trim()) || filter !== "all"}
                           aria-label={`Move ${row.title} up`}
                           title="Move up (clears filters)"
-                          className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 text-mute transition-colors hover:border-white/25 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+                          className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-mute transition-colors hover:border-white/25 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
                         >
                           <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -322,7 +322,7 @@ export function ProjectsTable({ projects }: { projects: AdminProjectRow[] }) {
                           }
                           aria-label={`Move ${row.title} down`}
                           title="Move down (clears filters)"
-                          className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 text-mute transition-colors hover:border-white/25 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
+                          className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-mute transition-colors hover:border-white/25 hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
                         >
                           <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -358,7 +358,7 @@ export function ProjectsTable({ projects }: { projects: AdminProjectRow[] }) {
                         aria-pressed={row.published}
                         aria-label={row.published ? `Move ${row.title} to drafts` : `Publish ${row.title}`}
                         className={cn(
-                          "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] transition-all duration-200 disabled:opacity-60",
+                          "inline-flex min-h-[40px] items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] transition-all duration-200 disabled:opacity-60",
                           row.published
                             ? "border-ok/30 bg-ok/[0.1] text-ok hover:border-ok/50"
                             : "border-warn/30 bg-warn/[0.08] text-warn hover:border-warn/50",
@@ -382,7 +382,7 @@ export function ProjectsTable({ projects }: { projects: AdminProjectRow[] }) {
                         aria-label={row.featured ? `Remove ${row.title} from featured` : `Feature ${row.title}`}
                         title={row.featured ? "Featured — click to unfeature" : "Not featured — click to feature"}
                         className={cn(
-                          "flex h-9 w-9 items-center justify-center rounded-xl border transition-all duration-200 disabled:opacity-60",
+                          "flex h-10 w-10 items-center justify-center rounded-xl border transition-all duration-200 disabled:opacity-60",
                           row.featured
                             ? "border-warn/35 bg-warn/[0.1] text-warn"
                             : "border-white/10 text-mute hover:border-white/25 hover:text-white",
@@ -409,7 +409,7 @@ export function ProjectsTable({ projects }: { projects: AdminProjectRow[] }) {
                             rel="noopener noreferrer"
                             aria-label={`View ${row.title} on the site`}
                             title="View on site"
-                            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 text-mute transition-colors hover:border-white/25 hover:text-white"
+                            className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-mute transition-colors hover:border-white/25 hover:text-white"
                           >
                             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                           </a>
@@ -418,7 +418,7 @@ export function ProjectsTable({ projects }: { projects: AdminProjectRow[] }) {
                           href={`/admin/projects/${row.id}`}
                           aria-label={`Edit ${row.title}`}
                           title="Edit project"
-                          className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 text-mute transition-colors hover:border-beam/40 hover:bg-beam/[0.1] hover:text-beam-soft"
+                          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-mute transition-colors hover:border-beam/40 hover:bg-beam/[0.1] hover:text-beam-soft"
                         >
                           <Pencil className="h-4 w-4" aria-hidden="true" />
                         </Link>
@@ -428,7 +428,7 @@ export function ProjectsTable({ projects }: { projects: AdminProjectRow[] }) {
                           disabled={isBusy}
                           aria-label={`Delete ${row.title}`}
                           title="Delete project"
-                          className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 text-mute transition-colors hover:border-danger/40 hover:bg-danger/[0.1] hover:text-danger disabled:opacity-50"
+                          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-mute transition-colors hover:border-danger/40 hover:bg-danger/[0.1] hover:text-danger disabled:opacity-50"
                         >
                           <Trash2 className="h-4 w-4" aria-hidden="true" />
                         </button>

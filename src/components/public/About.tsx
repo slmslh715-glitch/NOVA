@@ -150,7 +150,7 @@ export function About({ settings }: { settings: Settings }) {
                   </div>
                   <a
                     href={`mailto:${settings.email}`}
-                    className="inline-flex items-center gap-1.5 text-[13px] font-medium text-beam-soft transition-colors hover:text-white"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 text-[13px] font-medium text-beam-soft transition-colors hover:text-white"
                   >
                     Say hello
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

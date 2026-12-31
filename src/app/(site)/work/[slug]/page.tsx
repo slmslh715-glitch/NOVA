@@ -103,7 +103,7 @@ export default async function ProjectPage({ params }: Params) {
         />
         <div className="shell relative pt-10 md:pt-16">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-mute">
-            <Link href="/work" className="inline-flex items-center gap-1.5 transition-colors hover:text-white">
+            <Link href="/work" className="inline-flex min-h-[40px] items-center gap-1.5 transition-colors hover:text-white">
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               Work
             </Link>
@@ -194,7 +194,7 @@ export default async function ProjectPage({ params }: Params) {
 
             <div className="mt-6 rounded-2xl border border-beam/25 bg-beam/[0.07] p-4">
               <p className="text-[14px] leading-relaxed text-white/85">Want results like this for your product?</p>
-              <Link href="/#contact" className="mt-3 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-beam-soft transition-colors hover:text-white">
+              <Link href="/#contact" className="mt-3 inline-flex min-h-[40px] items-center gap-1.5 text-[13.5px] font-medium text-beam-soft transition-colors hover:text-white">
                 Start a similar project
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>

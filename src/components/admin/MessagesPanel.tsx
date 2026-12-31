@@ -141,7 +141,7 @@ export function MessagesPanel({ messages }: { messages: Message[] }) {
             onClick={() => setFilter(f.key)}
             aria-pressed={filter === f.key}
             className={cn(
-              "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[12.5px] transition-colors",
+              "inline-flex min-h-[40px] items-center gap-2 rounded-full border px-3.5 py-1.5 text-[12.5px] transition-colors",
               filter === f.key
                 ? "border-beam/40 bg-beam/[0.15] text-white"
                 : "border-white/10 text-mute hover:border-white/20 hover:text-white",

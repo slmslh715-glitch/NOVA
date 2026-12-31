@@ -142,18 +142,23 @@ function Toggle({
         aria-labelledby={`${id}-label`}
         aria-describedby={`${id}-desc`}
         onClick={() => onChange(!checked)}
-        className={cn(
-          "relative mt-0.5 h-6 w-11 shrink-0 rounded-full border transition-colors duration-200",
-          checked ? "border-beam/60 bg-beam" : "border-white/15 bg-white/[0.07]",
-        )}
+        className="-mx-2 -mb-2 -mt-1.5 flex h-10 w-[60px] shrink-0 items-center justify-center rounded-full"
       >
         <span
           aria-hidden="true"
           className={cn(
-            "absolute top-1/2 h-4 w-4 -translate-y-1/2 rounded-full bg-white shadow-sm transition-all duration-200",
-            checked ? "left-[calc(100%-18px)]" : "left-0.5",
+            "relative block h-6 w-11 rounded-full border transition-colors duration-200",
+            checked ? "border-beam/60 bg-beam" : "border-white/15 bg-white/[0.07]",
           )}
-        />
+        >
+          <span
+            aria-hidden="true"
+            className={cn(
+              "absolute top-1/2 h-4 w-4 -translate-y-1/2 rounded-full bg-white shadow-sm transition-all duration-200",
+              checked ? "left-[calc(100%-18px)]" : "left-0.5",
+            )}
+          />
+        </span>
       </button>
     </div>
   );
@@ -402,7 +407,7 @@ export function ProjectForm({
                           setSlugTouched(false);
                           patch("slug", liveSlug(form.title));
                         }}
-                        className="text-[12px] font-medium text-beam-soft transition-colors hover:text-white"
+                        className="inline-flex min-h-[40px] items-center text-[12px] font-medium text-beam-soft transition-colors hover:text-white"
                       >
                         Reset from title
                       </button>
@@ -472,7 +477,7 @@ export function ProjectForm({
                     aria-selected={tab === "write"}
                     onClick={() => setTab("write")}
                     className={cn(
-                      "rounded-full px-3.5 py-1.5 text-[12.5px] transition-colors",
+                      "inline-flex min-h-[40px] items-center rounded-full px-3.5 py-1.5 text-[12.5px] transition-colors",
                       tab === "write" ? "bg-white/[0.1] text-white" : "text-mute hover:text-white",
                     )}
                   >
@@ -484,7 +489,7 @@ export function ProjectForm({
                     aria-selected={tab === "preview"}
                     onClick={() => setTab("preview")}
                     className={cn(
-                      "rounded-full px-3.5 py-1.5 text-[12.5px] transition-colors",
+                      "inline-flex min-h-[40px] items-center rounded-full px-3.5 py-1.5 text-[12.5px] transition-colors",
                       tab === "preview" ? "bg-white/[0.1] text-white" : "text-mute hover:text-white",
                     )}
                   >
