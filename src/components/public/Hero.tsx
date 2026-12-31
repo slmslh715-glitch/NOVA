@@ -9,6 +9,9 @@ export function Hero({ settings }: { settings: Settings }) {
 
   return (
     <section className="relative flex min-h-[100svh] flex-col overflow-hidden pt-[72px]">
+      <h1 className="sr-only">
+        {words} — {settings.role}
+      </h1>
       {/* Ambient light + vignette */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-[6%] h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(76,141,255,0.17),transparent)] blur-2xl" />
@@ -44,17 +47,17 @@ export function Hero({ settings }: { settings: Settings }) {
           </div>
 
           {/* Split wordmark */}
-          <h1 className="absolute inset-x-0 top-1/2 z-10 flex -translate-y-1/2 items-center justify-between px-14 font-display text-[clamp(2.5rem,4.3vw,4.1rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-white xl:px-16">
-            <span className="sr-only">
-              {words} — {settings.role}
-            </span>
-            <span aria-hidden="true" className="animate-rise block">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-1/2 z-10 flex -translate-y-1/2 items-center justify-between px-14 font-display text-[clamp(2.5rem,4.3vw,4.1rem)] font-extrabold leading-[0.9] tracking-[-0.045em] text-white xl:px-16"
+          >
+            <span className="animate-rise block">
               {settings.heroLeft}
             </span>
-            <span aria-hidden="true" className="animate-rise block [animation-delay:120ms]">
+            <span className="animate-rise block [animation-delay:120ms]">
               {settings.heroRight}
             </span>
-          </h1>
+          </div>
 
           {/* Social rail */}
           {socials.length > 0 && (
@@ -113,10 +116,10 @@ export function Hero({ settings }: { settings: Settings }) {
           <CoreOrb />
         </div>
 
-        <h1 className="mt-1 font-display text-[clamp(2.4rem,11.5vw,4.2rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-white">
+        <div aria-hidden="true" className="mt-1 font-display text-[clamp(2.4rem,11.5vw,4.2rem)] font-extrabold leading-[0.95] tracking-[-0.04em] text-white">
           <span className="block animate-rise">{settings.heroLeft}</span>
           <span className="block animate-rise [animation-delay:110ms]">{settings.heroRight}</span>
-        </h1>
+        </div>
 
         <p className="mt-5 max-w-md text-pretty text-[15px] leading-[1.75] text-mute">{settings.tagline}</p>
 

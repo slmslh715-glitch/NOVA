@@ -69,6 +69,7 @@ export default async function WorkPage() {
       </section>
 
       <section className="shell pb-24 md:pb-32">
+        <h2 className="sr-only">Projects</h2>
         <WorkGrid projects={projects} searchable />
       </section>
     </div>
