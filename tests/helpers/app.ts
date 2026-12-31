@@ -80,7 +80,9 @@ export async function buildTestApp(): Promise<void> {
     await new Promise<void>((resolve, reject) => {
       const child = spawn(process.execPath, [NEXT_BIN, "build"], {
         cwd: PROJECT_ROOT,
-        env: cleanEnv({ DATA_DIR: buildDataDir }),
+        // Build-only fake Blob token so next.config.ts bakes a known store host for the
+        // image optimizer tests. Runtime test servers still get every BLOB_* value blanked.
+        env: cleanEnv({ DATA_DIR: buildDataDir, BLOB_READ_WRITE_TOKEN: "vercel_blob_rw_teststore123_fakekey" }),
         stdio: ["ignore", "pipe", "pipe"],
         windowsHide: true,
       });

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { ownBlobHost } from "./src/lib/blobHost";
 
 // Report-Only on purpose: observe violations without enforcing until the policy
 // is verified against real traffic. Client-side Blob uploads PUT to vercel.com.
@@ -16,8 +17,20 @@ const CSP_REPORT_ONLY = [
   "frame-ancestors 'self'",
 ].join("; ");
 
+// Only this project's own Blob store may go through the image optimizer; every
+// other external URL keeps rendering as a plain <img> in ProjectImage.
+const blobHost = ownBlobHost();
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  env: {
+    NEXT_PUBLIC_BLOB_HOST: blobHost ?? "",
+  },
+  images: {
+    remotePatterns: blobHost
+      ? [{ protocol: "https", hostname: blobHost, port: "", pathname: "/**", search: "" }]
+      : [],
+  },
   turbopack: {
     rules: {
       "*.css": {
