@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Link2 } from "lucide-react";
+import { JsonLd } from "@/components/public/JsonLd";
 import { ProjectImage } from "@/components/public/ProjectImage";
 import { Reveal } from "@/components/public/Reveal";
 import { ViewTracker } from "@/components/public/ViewTracker";
 import { Story } from "@/lib/markdown";
 import { getNextProject, getProjectBySlug } from "@/lib/queries";
+import { absoluteUrl, DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE, isoDate, SITE_NAME } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -16,10 +18,28 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
   if (!project) return { title: "Project not found" };
+
+  const path = `/work/${project.slug}`;
+  const description = project.excerpt || DEFAULT_DESCRIPTION;
   return {
     title: project.title,
-    description: project.excerpt,
-    openGraph: { title: project.title, description: project.excerpt, images: project.cover ? [project.cover] : [] },
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "article",
+      siteName: SITE_NAME,
+      locale: "en_US",
+      url: path,
+      title: project.title,
+      description,
+      images: project.cover ? [project.cover] : [DEFAULT_OG_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description,
+      images: project.cover ? [project.cover] : [DEFAULT_TWITTER_IMAGE],
+    },
   };
 }
 
@@ -29,15 +49,51 @@ export default async function ProjectPage({ params }: Params) {
   if (!project) notFound();
 
   const next = await getNextProject(project.slug);
+  const projectUrl = absoluteUrl(`/work/${project.slug}`);
+  const published = isoDate(project.createdAt);
+  const modified = isoDate(project.updatedAt);
+  const coverImage = project.cover
+    ? project.cover.startsWith("http")
+      ? project.cover
+      : absoluteUrl(project.cover)
+    : undefined;
   const facts = [
     { label: "Client", value: project.client },
     { label: "Role", value: project.role },
     { label: "Year", value: project.year },
     { label: "Category", value: project.category },
   ].filter((f) => f.value);
+  const projectJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${projectUrl}#work`,
+        name: project.title,
+        description: project.excerpt || DEFAULT_DESCRIPTION,
+        url: projectUrl,
+        genre: project.category,
+        ...(coverImage ? { image: coverImage } : {}),
+        ...(published ? { datePublished: published } : {}),
+        ...(modified ? { dateModified: modified } : {}),
+        ...(project.tags.length > 0 ? { keywords: project.tags.join(", ") } : {}),
+        ...(project.liveUrl ? { sameAs: project.liveUrl } : {}),
+        creator: { "@type": "Person", name: SITE_NAME, url: absoluteUrl("/") },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+          { "@type": "ListItem", position: 2, name: "Work", item: absoluteUrl("/work") },
+          { "@type": "ListItem", position: 3, name: project.title, item: projectUrl },
+        ],
+      },
+    ],
+  };
 
   return (
     <article className="relative pt-[72px]">
+      <JsonLd data={projectJsonLd} />
       <ViewTracker slug={project.slug} />
 
       <header className="relative overflow-hidden">

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Space_Grotesk, Unbounded } from "next/font/google";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, getSiteUrl, SITE_NAME, socialMetadata } from "@/lib/seo";
 import "./globals.css";
 
 const display = Unbounded({
@@ -20,21 +21,15 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : null) ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null) ||
-  "http://localhost:3000";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "NOVA — Design Engineer",
-    template: "%s — NOVA",
+    default: DEFAULT_TITLE,
+    template: `%s — ${SITE_NAME}`,
   },
-  description:
-    "Portfolio of a design engineer: product design, web development and design systems. Interfaces crafted to be used, not just looked at.",
+  description: DEFAULT_DESCRIPTION,
   applicationName: "NOVA Portfolio",
+  ...socialMetadata({ title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION }),
 };
 
 export const viewport: Viewport = {

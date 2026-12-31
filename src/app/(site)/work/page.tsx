@@ -1,12 +1,40 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/public/JsonLd";
 import { WorkGrid } from "@/components/public/WorkGrid";
 import { listProjects } from "@/lib/queries";
+import { absoluteUrl, SITE_NAME, socialMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
+const WORK_DESCRIPTION = "Selected app, web and design system projects — case studies, process and outcomes.";
+
 export const metadata: Metadata = {
   title: "Work",
-  description: "Selected app, web and design system projects — case studies, process and outcomes.",
+  description: WORK_DESCRIPTION,
+  alternates: { canonical: "/work" },
+  ...socialMetadata({ title: `Work — ${SITE_NAME}`, description: WORK_DESCRIPTION, url: "/work" }),
+};
+
+const workJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${absoluteUrl("/work")}#page`,
+      url: absoluteUrl("/work"),
+      name: `Work — ${SITE_NAME}`,
+      description: WORK_DESCRIPTION,
+      inLanguage: "en",
+      isPartOf: { "@id": `${absoluteUrl("/")}#website` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+        { "@type": "ListItem", position: 2, name: "Work", item: absoluteUrl("/work") },
+      ],
+    },
+  ],
 };
 
 export default async function WorkPage() {
@@ -14,6 +42,7 @@ export default async function WorkPage() {
 
   return (
     <div className="relative pt-[72px]">
+      <JsonLd data={workJsonLd} />
       <section className="relative overflow-hidden pb-10 pt-14 md:pb-14 md:pt-24">
         <div
           aria-hidden="true"

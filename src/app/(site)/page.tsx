@@ -1,24 +1,57 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { About } from "@/components/public/About";
 import { ContactForm } from "@/components/public/ContactForm";
 import { Hero } from "@/components/public/Hero";
+import { JsonLd } from "@/components/public/JsonLd";
 import { Marquee } from "@/components/public/Marquee";
 import { Reveal } from "@/components/public/Reveal";
 import { Services } from "@/components/public/Services";
 import { WorkGrid } from "@/components/public/WorkGrid";
 import { activeSocials } from "@/components/public/socials";
 import { getSettings, listProjects } from "@/lib/queries";
+import { absoluteUrl, DEFAULT_DESCRIPTION, DEFAULT_TITLE, socialMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  ...socialMetadata({ title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION, url: "/" }),
+};
 
 export default async function HomePage() {
   const settings = await getSettings();
   const projects = await listProjects();
   const socials = activeSocials(settings);
+  const sameAs = Object.values(settings.socials).filter((value) => value.trim() !== "");
+  const homeJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${absoluteUrl("/")}#website`,
+        url: absoluteUrl("/"),
+        name: settings.brandName,
+        description: DEFAULT_DESCRIPTION,
+        inLanguage: "en",
+      },
+      {
+        "@type": "Person",
+        "@id": `${absoluteUrl("/")}#person`,
+        name: settings.brandName,
+        jobTitle: settings.role,
+        description: settings.tagline || DEFAULT_DESCRIPTION,
+        url: absoluteUrl("/"),
+        email: `mailto:${settings.email}`,
+        ...(sameAs.length > 0 ? { sameAs } : {}),
+      },
+    ],
+  };
 
   return (
     <>
+      <JsonLd data={homeJsonLd} />
       <Hero settings={settings} />
       <Marquee />
 
