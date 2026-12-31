@@ -169,6 +169,10 @@ export function AdminShell({
 
   return (
     <div className="grain relative min-h-dvh bg-bg">
+      <a href="#admin-main" className="skip-link">
+        Skip to main content
+      </a>
+
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[252px] flex-col border-r border-white/[0.07] bg-[#070910]/95 lg:flex">
         <div className="flex h-[72px] shrink-0 items-center px-6">
@@ -248,7 +252,7 @@ export function AdminShell({
 
       {/* Content */}
       <div className="flex min-h-dvh flex-col lg:pl-[252px]">
-        <main className="flex-1 px-4 pb-20 pt-24 sm:px-6 md:px-10 md:pt-10 lg:px-12">
+        <main id="admin-main" tabIndex={-1} className="flex-1 px-4 pb-20 pt-24 sm:px-6 md:px-10 md:pt-10 lg:px-12">
           <div className="mx-auto w-full max-w-[1200px]">{children}</div>
         </main>
         <footer className="hidden border-t border-white/[0.06] px-12 py-5 lg:block">

@@ -8,7 +8,7 @@ export function Hero({ settings }: { settings: Settings }) {
   const words = `${settings.heroLeft} ${settings.heroRight}`.trim();
 
   return (
-    <section id="top" className="relative flex min-h-[100svh] flex-col overflow-hidden pt-[72px]">
+    <section className="relative flex min-h-[100svh] flex-col overflow-hidden pt-[72px]">
       {/* Ambient light + vignette */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <div className="absolute left-1/2 top-[6%] h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(76,141,255,0.17),transparent)] blur-2xl" />

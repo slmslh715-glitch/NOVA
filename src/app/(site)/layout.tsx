@@ -7,9 +7,14 @@ export const dynamic = "force-dynamic";
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSettings();
   return (
-    <div className="grain relative flex min-h-dvh flex-col overflow-x-clip">
+    <div id="top" className="grain relative flex min-h-dvh flex-col overflow-x-clip">
+      <a href="#main" className="skip-link">
+        Skip to main content
+      </a>
       <Nav brand={settings.brandName} />
-      <main className="flex-1">{children}</main>
+      <main id="main" tabIndex={-1} className="flex-1">
+        {children}
+      </main>
       <Footer settings={settings} />
     </div>
   );
