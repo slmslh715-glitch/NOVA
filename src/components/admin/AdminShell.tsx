@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -62,16 +62,55 @@ export function AdminShell({
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+
+    const focusables = () =>
+      drawerRef.current
+        ? Array.from(
+            drawerRef.current.querySelectorAll<HTMLElement>(
+              'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+            ),
+          ).filter((el) => el.offsetParent !== null)
+        : [];
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const items = focusables();
+      if (items.length === 0) {
+        e.preventDefault();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const inside = drawerRef.current?.contains(document.activeElement) ?? false;
+      if (e.shiftKey) {
+        if (!inside || document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (!inside || document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
-    window.addEventListener("keydown", onKey);
+
+    document.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("keydown", onKey);
+      const trigger = triggerRef.current;
+      if (trigger && trigger.offsetParent !== null) trigger.focus();
     };
   }, [open]);
 
@@ -191,11 +230,13 @@ export function AdminShell({
       <header className="fixed inset-x-0 top-0 z-40 flex h-16 items-center justify-between border-b border-white/[0.07] bg-bg/85 px-3 backdrop-blur-xl lg:hidden">
         <div className="flex items-center gap-1.5">
           <button
+            ref={triggerRef}
             type="button"
             onClick={() => setOpen(true)}
             className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white transition hover:bg-white/10"
             aria-label="Open admin menu"
             aria-expanded={open}
+            aria-controls="admin-menu"
           >
             <Menu className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -229,10 +270,15 @@ export function AdminShell({
             onClick={() => setOpen(false)}
             className="absolute inset-0 bg-black/65 backdrop-blur-sm"
           />
-          <div className="animate-fade absolute inset-y-0 left-0 flex w-[285px] max-w-[85vw] flex-col border-r border-white/[0.08] bg-[#070910] shadow-[24px_0_60px_-20px_rgba(0,0,0,0.9)]">
+          <div
+            ref={drawerRef}
+            id="admin-menu"
+            className="animate-fade absolute inset-y-0 left-0 flex w-[285px] max-w-[85vw] flex-col border-r border-white/[0.08] bg-[#070910] shadow-[24px_0_60px_-20px_rgba(0,0,0,0.9)]"
+          >
             <div className="flex h-16 shrink-0 items-center justify-between px-5">
               <BrandMark brand={brand} />
               <button
+                ref={closeRef}
                 type="button"
                 onClick={() => setOpen(false)}
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white"

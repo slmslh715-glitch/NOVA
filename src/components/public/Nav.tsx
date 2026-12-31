@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -18,6 +18,9 @@ export function Nav({ brand }: { brand: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const isHome = pathname === "/";
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -27,14 +30,50 @@ export function Nav({ brand }: { brand: string }) {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+
+    const focusables = () =>
+      dialogRef.current
+        ? Array.from(
+            dialogRef.current.querySelectorAll<HTMLElement>(
+              'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+            ),
+          ).filter((el) => el.offsetParent !== null)
+        : [];
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const items = focusables();
+      if (items.length === 0) {
+        e.preventDefault();
+        return;
+      }
+      const first = items[0];
+      const last = items[items.length - 1];
+      const inside = dialogRef.current?.contains(document.activeElement) ?? false;
+      if (e.shiftKey) {
+        if (!inside || document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (!inside || document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
-    window.addEventListener("keydown", onKey);
+
+    document.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("keydown", onKey);
+      const trigger = triggerRef.current;
+      if (trigger && trigger.offsetParent !== null) trigger.focus();
     };
   }, [open]);
 
@@ -97,11 +136,13 @@ export function Nav({ brand }: { brand: string }) {
             </a>
 
             <button
+              ref={triggerRef}
               type="button"
               onClick={() => setOpen(true)}
               className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white transition hover:bg-white/10 lg:hidden"
               aria-label="Open menu"
               aria-expanded={open}
+              aria-controls="mobile-menu"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -110,7 +151,14 @@ export function Nav({ brand }: { brand: string }) {
       </header>
 
       {open && (
-        <div className="fixed inset-0 z-[60] flex flex-col bg-bg/[0.97] backdrop-blur-2xl lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+        <div
+          ref={dialogRef}
+          id="mobile-menu"
+          className="fixed inset-0 z-[60] flex flex-col bg-bg/[0.97] backdrop-blur-2xl lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+        >
           <div className="shell flex h-[72px] items-center justify-between">
             <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
               <span className="relative flex h-7 w-7 items-center justify-center" aria-hidden="true">
@@ -120,6 +168,7 @@ export function Nav({ brand }: { brand: string }) {
               <span className="font-display text-[15px] font-bold tracking-[0.14em] text-white">{brand}</span>
             </Link>
             <button
+              ref={closeRef}
               type="button"
               onClick={() => setOpen(false)}
               className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white"
