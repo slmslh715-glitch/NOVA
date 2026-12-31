@@ -1,8 +1,9 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { put } from "@vercel/blob";
+import { del, put } from "@vercel/blob";
 import { UPLOADS_DIR } from "./db";
+import { isUploadPathname } from "./image";
 
 const CONTENT_TYPES: Record<string, string> = {
   jpg: "image/jpeg",
@@ -52,4 +53,24 @@ export async function saveImage(buf: Buffer, ext: string): Promise<string> {
   await mkdir(UPLOADS_DIR, { recursive: true });
   await writeFile(path.join(/*turbopackIgnore: true*/ UPLOADS_DIR, name), buf);
   return `/media/${name}`;
+}
+
+/** Best-effort removal of files written by saveImage; ignores anything it does not recognise. */
+export async function deleteStoredFiles(urls: string[]): Promise<void> {
+  const localNames: string[] = [];
+  const blobUrls: string[] = [];
+  for (const url of urls) {
+    const name = url.startsWith("/media/") ? url.slice("/media/".length) : "";
+    if (name && isUploadPathname(name)) localNames.push(name);
+    else if (url.startsWith("https://")) blobUrls.push(url);
+  }
+  await Promise.all(
+    localNames.map((name) =>
+      unlink(path.join(/*turbopackIgnore: true*/ UPLOADS_DIR, name)).catch(() => undefined),
+    ),
+  );
+  const token = process.env.BLOB_READ_WRITE_TOKEN;
+  if (blobUrls.length && token) {
+    await del(blobUrls, { token }).catch(() => undefined);
+  }
 }

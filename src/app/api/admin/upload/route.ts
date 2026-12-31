@@ -1,6 +1,6 @@
 import { requireApiAdmin } from "@/lib/auth";
 import { MAX_FILES, MAX_FILE_BYTES, detectImage, notSupportedImage } from "@/lib/image";
-import { BLOB_NOT_CONFIGURED_ERROR, saveImage, uploadMode } from "@/lib/storage";
+import { BLOB_NOT_CONFIGURED_ERROR, deleteStoredFiles, saveImage, uploadMode } from "@/lib/storage";
 
 export const runtime = "nodejs";
 
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     return Response.json({ error: `Upload up to ${MAX_FILES} images at a time.` }, { status: 400 });
   }
 
-  const urls: string[] = [];
+  const prepared: { buf: Buffer; ext: string }[] = [];
   for (const file of entries) {
     if (file.size === 0) continue;
     if (file.size > MAX_FILE_BYTES) {
@@ -49,11 +49,22 @@ export async function POST(request: Request) {
     if (!kind) {
       return Response.json({ error: notSupportedImage(file.name) }, { status: 400 });
     }
-    urls.push(await saveImage(buf, kind.ext));
+    prepared.push({ buf, ext: kind.ext });
   }
 
-  if (!urls.length) {
+  if (!prepared.length) {
     return Response.json({ error: "No valid images received." }, { status: 400 });
+  }
+
+  const urls: string[] = [];
+  try {
+    for (const item of prepared) {
+      urls.push(await saveImage(item.buf, item.ext));
+    }
+  } catch (error) {
+    await deleteStoredFiles(urls);
+    console.error("Upload failed while saving files:", error);
+    return Response.json({ error: "Upload failed. Try again." }, { status: 500 });
   }
   return Response.json({ urls });
 }
