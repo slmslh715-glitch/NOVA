@@ -101,7 +101,7 @@ export function ViewsChart({ data }: { data: Point[] }) {
 
         {/* Plot markers + hover hit areas */}
         <div className="absolute inset-0">
-          {points.map((p, i) => (
+          {points.map((_, i) => (
             <div
               key={data[i].day}
               className="absolute inset-y-0"

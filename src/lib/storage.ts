@@ -31,10 +31,6 @@ export class StorageUnavailableError extends Error {
   }
 }
 
-export function usesBlobStorage(): boolean {
-  return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
-}
-
 export async function saveImage(buf: Buffer, ext: string): Promise<string> {
   const name = `${randomUUID()}.${ext}`;
   const token = process.env.BLOB_READ_WRITE_TOKEN;

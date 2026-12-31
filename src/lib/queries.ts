@@ -107,11 +107,6 @@ export async function getNextProject(slug: string): Promise<Project | null> {
   return list[(index + 1) % list.length];
 }
 
-export async function getProjectCategories(): Promise<string[]> {
-  const rows = await all("SELECT DISTINCT category FROM projects WHERE published = 1 ORDER BY category ASC");
-  return rows.map((r) => String(r.category)).filter(Boolean);
-}
-
 async function uniqueSlug(slug: string, excludeId?: number): Promise<string> {
   let candidate = slug;
   let n = 2;
