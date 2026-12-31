@@ -306,7 +306,7 @@ export function MessagesPanel({ messages }: { messages: Message[] }) {
                       </button>
                     </div>
 
-                    <p className="mt-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-mute/70">
+                    <p className="mt-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-mute">
                       Received {fullDate(message.createdAt)}
                     </p>
                   </div>

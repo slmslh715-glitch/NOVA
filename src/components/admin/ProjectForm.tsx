@@ -420,7 +420,7 @@ export function ProjectForm({
                         patch("slug", raw);
                       }}
                       placeholder="pulse-health-app"
-                      className="w-full min-w-0 bg-transparent px-1 py-3 pr-3.5 font-mono text-[13px] text-fg outline-none placeholder:text-mute/60"
+                      className="w-full min-w-0 bg-transparent px-1 py-3 pr-3.5 font-mono text-[13px] text-fg outline-none placeholder:text-mute"
                       autoCapitalize="none"
                       spellCheck={false}
                     />

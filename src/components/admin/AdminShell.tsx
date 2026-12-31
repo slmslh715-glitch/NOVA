@@ -150,7 +150,7 @@ export function AdminShell({
               {active && (
                 <span aria-hidden="true" className="absolute -left-[13px] top-1/2 h-5 w-[2px] -translate-y-1/2 rounded-full bg-beam shadow-[0_0_10px_rgba(76,141,255,0.9)]" />
               )}
-              <Icon className={cn("h-[17px] w-[17px] shrink-0", active ? "text-beam-soft" : "text-mute/80 group-hover:text-white/80")} aria-hidden="true" />
+              <Icon className={cn("h-[17px] w-[17px] shrink-0", active ? "text-beam-soft" : "text-mute group-hover:text-white/80")} aria-hidden="true" />
               <span>{item.label}</span>
               {item.badge && unread > 0 && (
                 <span className="ml-auto min-w-[22px] rounded-full bg-beam px-1.5 py-0.5 text-center font-mono text-[10.5px] font-semibold leading-none text-white">
@@ -175,7 +175,7 @@ export function AdminShell({
       >
         <ArrowUpRight className="h-[17px] w-[17px]" aria-hidden="true" />
         View site
-        <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.14em] text-mute/60">opens new tab</span>
+        <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.14em] text-mute">opens new tab</span>
       </a>
       <div className="mx-3 my-3 h-px bg-white/[0.07]" aria-hidden="true" />
       <div className="flex items-center gap-3 px-3 py-1.5">
@@ -220,7 +220,7 @@ export function AdminShell({
           </Link>
         </div>
         <div className="flex-1 overflow-y-auto px-6 pb-4 pt-4">
-          <p className="mb-3 px-3 font-mono text-[10px] uppercase tracking-[0.2em] text-mute/70">Workspace</p>
+          <p className="mb-3 px-3 font-mono text-[10px] uppercase tracking-[0.2em] text-mute">Workspace</p>
           {navList}
         </div>
         <div className="shrink-0 border-t border-white/[0.07] p-3 pt-2">{accountBlock}</div>
@@ -288,7 +288,7 @@ export function AdminShell({
               </button>
             </div>
             <div className="flex-1 overflow-y-auto px-5 pb-4 pt-5">
-              <p className="mb-3 px-3 font-mono text-[10px] uppercase tracking-[0.2em] text-mute/70">Workspace</p>
+              <p className="mb-3 px-3 font-mono text-[10px] uppercase tracking-[0.2em] text-mute">Workspace</p>
               {navList}
             </div>
             <div className="shrink-0 border-t border-white/[0.07] p-3 pt-2">{accountBlock}</div>
@@ -302,7 +302,7 @@ export function AdminShell({
           <div className="mx-auto w-full max-w-[1200px]">{children}</div>
         </main>
         <footer className="hidden border-t border-white/[0.06] px-12 py-5 lg:block">
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-mute/60">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-mute">
             {brand} console — draft changes stay private until you publish
           </p>
         </footer>

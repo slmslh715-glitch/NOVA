@@ -442,7 +442,7 @@ export function ProjectsTable({ projects }: { projects: AdminProjectRow[] }) {
         </div>
       </div>
 
-      <p className="mt-4 flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-mute/70">
+      <p className="mt-4 flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-mute">
         <Eye className="h-3.5 w-3.5" aria-hidden="true" />
         Showing {visible.length} of {rows.length} projects — the top row appears first on the home page
       </p>

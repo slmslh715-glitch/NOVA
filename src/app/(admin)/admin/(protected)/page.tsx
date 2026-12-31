@@ -163,7 +163,7 @@ export default async function AdminOverviewPage() {
 
           {stats.recentMessages.length === 0 ? (
             <div className="mt-6 rounded-2xl border border-dashed border-white/10 px-5 py-9 text-center">
-              <Inbox className="mx-auto h-6 w-6 text-mute/70" aria-hidden="true" />
+              <Inbox className="mx-auto h-6 w-6 text-mute" aria-hidden="true" />
               <p className="mt-3 text-[14px] font-medium text-white">No messages yet</p>
               <p className="mx-auto mt-1.5 max-w-xs text-[13px] leading-relaxed text-mute">
                 When someone sends the contact form on your site, it lands right here.
@@ -234,7 +234,7 @@ export default async function AdminOverviewPage() {
                     href={`/admin/projects/${project.id}`}
                     className="group flex items-center gap-3.5 rounded-2xl px-2 py-2.5 transition-colors hover:bg-white/[0.04]"
                   >
-                    <span className="w-6 shrink-0 font-mono text-[11px] text-mute/70">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="w-6 shrink-0 font-mono text-[11px] text-mute">{String(i + 1).padStart(2, "0")}</span>
                     <span className="relative h-11 w-16 shrink-0 overflow-hidden rounded-lg border border-white/[0.08] bg-surface-2">
                       {project.cover ? (
                         // eslint-disable-next-line @next/next/no-img-element

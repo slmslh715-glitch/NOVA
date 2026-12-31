@@ -189,7 +189,7 @@ export function ViewsChart({ data }: { data: Point[] }) {
       </div>
 
       {/* X axis */}
-      <div className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-mute/70">
+      <div className="mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-mute">
         <span>{data[0] ? dayLabel(data[0].day) : ""}</span>
         <span className="hidden sm:inline">{middleLabel}</span>
         <span className="text-beam-soft">Today</span>

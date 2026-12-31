@@ -94,7 +94,7 @@ export default async function AdminLoginPage() {
 
           <LoginForm />
 
-          <p className="mt-8 flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-mute/80">
+          <p className="mt-8 flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-mute">
             <ShieldCheck className="h-3.5 w-3.5 text-beam/80" aria-hidden="true" />
             Authorized access only
           </p>

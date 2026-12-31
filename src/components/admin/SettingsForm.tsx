@@ -285,7 +285,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
               <div className="space-y-3">
                 {form.stats.map((stat, i) => (
                   <div key={i} className="grid grid-cols-[auto_84px_minmax(0,1fr)] items-center gap-2.5">
-                    <span className="font-mono text-[10.5px] text-mute/70" aria-hidden="true">
+                    <span className="font-mono text-[10.5px] text-mute" aria-hidden="true">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <label htmlFor={`set-stat-value-${i}`} className="sr-only">
