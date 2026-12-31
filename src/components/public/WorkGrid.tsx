@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { ArrowUpRight, Search } from "lucide-react";
 import type { Project } from "@/lib/queries";
 import { cn } from "@/lib/utils";
+import { ProjectImage } from "./ProjectImage";
 
 export type CardProject = Pick<
   Project,
@@ -26,13 +27,11 @@ function ProjectCard({ project, index, wide }: { project: CardProject; index: nu
         )}
       >
         {project.cover ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <ProjectImage
             src={project.cover}
             alt={`${project.title} — ${project.category} project cover`}
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.045]"
+            sizes={wide ? "(min-width: 1360px) 1248px, 100vw" : "(min-width: 1360px) 612px, (min-width: 768px) 50vw, 100vw"}
+            className="transition-transform duration-[900ms] ease-out group-hover:scale-[1.045]"
           />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(120%_120%_at_20%_10%,rgba(76,141,255,0.35),transparent_55%),linear-gradient(160deg,#0d1119,#05060a)]">

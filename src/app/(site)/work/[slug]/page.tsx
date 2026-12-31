@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Link2 } from "lucide-react";
+import { ProjectImage } from "@/components/public/ProjectImage";
 import { Reveal } from "@/components/public/Reveal";
 import { ViewTracker } from "@/components/public/ViewTracker";
 import { Story } from "@/lib/markdown";
@@ -68,12 +69,12 @@ export default async function ProjectPage({ params }: Params) {
           )}
 
           {project.cover && (
-            <div className="relative mt-10 overflow-hidden rounded-[26px] border border-white/[0.09] bg-surface md:mt-14 md:rounded-[32px]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+            <div className="relative mt-10 aspect-[16/10] overflow-hidden rounded-[26px] border border-white/[0.09] bg-surface md:mt-14 md:aspect-[16/9] md:rounded-[32px]">
+              <ProjectImage
                 src={project.cover}
                 alt={`${project.title} — cover`}
-                className="aspect-[16/10] w-full object-cover md:aspect-[16/9]"
+                sizes="(min-width: 1360px) 1248px, 100vw"
+                priority
               />
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/[0.08]" />
             </div>
@@ -153,13 +154,11 @@ export default async function ProjectPage({ params }: Params) {
               <p className="eyebrow mb-5">Gallery</p>
               <div className="grid gap-4 sm:grid-cols-2">
                 {project.gallery.map((src, i) => (
-                  <div key={`${src}-${i}`} className="overflow-hidden rounded-[20px] border border-white/[0.08] bg-surface">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                  <div key={`${src}-${i}`} className="relative aspect-[4/3] overflow-hidden rounded-[20px] border border-white/[0.08] bg-surface">
+                    <ProjectImage
                       src={src}
                       alt={`${project.title} — view ${i + 1}`}
-                      loading="lazy"
-                      className="aspect-[4/3] w-full object-cover"
+                      sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
                     />
                   </div>
                 ))}
@@ -188,21 +187,25 @@ export default async function ProjectPage({ params }: Params) {
                   <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
                 </Link>
               </div>
-              <Link href={`/work/${next.slug}`} className="group mt-8 block overflow-hidden rounded-[24px] border border-white/[0.08]">
-                {next.cover ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
+              {next.cover ? (
+                <Link
+                  href={`/work/${next.slug}`}
+                  className="group relative mt-8 block aspect-[16/8] overflow-hidden rounded-[24px] border border-white/[0.08] md:aspect-[16/6.5]"
+                >
+                  <ProjectImage
                     src={next.cover}
                     alt={`${next.title} — cover`}
-                    loading="lazy"
-                    className="aspect-[16/8] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] md:aspect-[16/6.5]"
+                    sizes="(min-width: 1360px) 1248px, 100vw"
+                    className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
-                ) : (
+                </Link>
+              ) : (
+                <Link href={`/work/${next.slug}`} className="group mt-8 block overflow-hidden rounded-[24px] border border-white/[0.08]">
                   <div className="flex aspect-[16/7] items-center justify-center bg-surface-2 font-display text-2xl text-white/40">
                     {next.title}
                   </div>
-                )}
-              </Link>
+                </Link>
+              )}
             </Reveal>
           </div>
         </section>
