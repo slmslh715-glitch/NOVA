@@ -13,18 +13,20 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000 for the public site and http://localhost:3000/admin for the console. No accounts or cloud services are needed locally: the database is `data/nova.db`, uploads go to `data/uploads/`.
+Open http://localhost:3000 for the public site and http://localhost:3000/admin for the console. No cloud services are needed locally: the database is `data/nova.db`, uploads go to `data/uploads/`. Before the first run, create `.env.local` with `ADMIN_USERNAME` and `ADMIN_PASSWORD` (see below) — there is no default password.
 
-Other scripts: `npm run lint`, `npm run typecheck`, `npm run build && npm start`.
+Other scripts: `npm run lint`, `npm run typecheck`, `npm run build && npm start`, `npm test` (builds the app and runs the integration tests against isolated temporary databases).
 
 ## Admin login
 
-The admin account is seeded on first run from `.env.local` (or from the hosting environment variables):
+The first admin account is created on first run from `ADMIN_USERNAME` and `ADMIN_PASSWORD` (in `.env.local` locally, or from the hosting environment variables in production). There are no default credentials:
 
-| Variable         | Default           |
-| ---------------- | ----------------- |
-| `ADMIN_USERNAME` | `admin`           |
-| `ADMIN_PASSWORD` | `nova-admin-2026` |
+| Variable         | Default    |
+| ---------------- | ---------- |
+| `ADMIN_USERNAME` | *required* |
+| `ADMIN_PASSWORD` | *required* |
+
+If no admin account exists yet and either variable is missing, the app refuses to create one and reports an error naming the missing variables — no fallback password is ever generated.
 
 Sign in at `/admin/login`, then **change the password right away** from **Settings → Security**. The env values are re-applied on every startup (so editing them on Vercel and redeploying updates the login), until you change the password from the console — from then on the console password is stored as a salted scrypt hash in the database and takes priority over the env values.
 

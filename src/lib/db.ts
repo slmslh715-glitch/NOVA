@@ -149,13 +149,20 @@ export async function batch(statements: InStatement[], mode: "read" | "write" = 
 }
 
 async function seed(client: Client): Promise<void> {
-  const envUsername = process.env.ADMIN_USERNAME;
+  const envUsername = process.env.ADMIN_USERNAME?.trim();
   const envPassword = process.env.ADMIN_PASSWORD;
   const users = await client.execute("SELECT id, username, password_hash FROM users ORDER BY id LIMIT 1");
   if (users.rows.length === 0) {
+    if (!envUsername || !envPassword) {
+      throw new Error(
+        "No admin account exists yet and ADMIN_USERNAME / ADMIN_PASSWORD are not both set. " +
+          "Set both environment variables to create the first admin account, then restart the app. " +
+          "No default password is ever created.",
+      );
+    }
     await client.execute({
       sql: "INSERT OR IGNORE INTO users (username, password_hash, created_at) VALUES (?, ?, ?)",
-      args: [envUsername || "admin", hashPassword(envPassword || "nova-admin-2026"), new Date().toISOString()],
+      args: [envUsername, hashPassword(envPassword), new Date().toISOString()],
     });
   } else if (envUsername && envPassword) {
     // Env credentials stay authoritative until the password is changed in the console.
