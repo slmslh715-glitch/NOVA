@@ -31,6 +31,7 @@ export function Nav({ brand }: { brand: string }) {
 
   useEffect(() => {
     if (!open) return;
+    const trigger = triggerRef.current;
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
 
@@ -72,7 +73,6 @@ export function Nav({ brand }: { brand: string }) {
     return () => {
       document.body.style.overflow = "";
       document.removeEventListener("keydown", onKey);
-      const trigger = triggerRef.current;
       if (trigger && trigger.offsetParent !== null) trigger.focus();
     };
   }, [open]);

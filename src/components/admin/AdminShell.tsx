@@ -68,6 +68,7 @@ export function AdminShell({
 
   useEffect(() => {
     if (!open) return;
+    const trigger = triggerRef.current;
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
 
@@ -109,7 +110,6 @@ export function AdminShell({
     return () => {
       document.body.style.overflow = "";
       document.removeEventListener("keydown", onKey);
-      const trigger = triggerRef.current;
       if (trigger && trigger.offsetParent !== null) trigger.focus();
     };
   }, [open]);
