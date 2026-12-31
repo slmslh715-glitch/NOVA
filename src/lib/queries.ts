@@ -209,13 +209,18 @@ export async function deleteProject(id: number): Promise<boolean> {
   return result.changes > 0;
 }
 
-export async function reorderProjects(ids: number[]): Promise<void> {
-  if (!ids.length) return;
+export async function reorderProjects(ids: number[]): Promise<boolean> {
+  if (!ids.length) return false;
+  const unique = [...new Set(ids)];
+  const placeholders = unique.map(() => "?").join(", ");
+  const existing = await all(`SELECT id FROM projects WHERE id IN (${placeholders})`, unique);
+  if (existing.length !== unique.length) return false;
   const statements: InStatement[] = ids.map((id, index) => ({
     sql: "UPDATE projects SET sort_order = ? WHERE id = ?",
     args: [index + 1, id],
   }));
   await batch(statements, "write");
+  return true;
 }
 
 export async function incrementView(slug: string): Promise<boolean> {

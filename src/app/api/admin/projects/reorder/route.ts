@@ -19,6 +19,9 @@ export const POST = apiRoute(async (request: Request) => {
   if (!parsed.success) {
     return Response.json({ error: firstIssue(parsed.error) }, { status: 400 });
   }
-  await reorderProjects(parsed.data.ids);
+  const saved = await reorderProjects(parsed.data.ids);
+  if (!saved) {
+    return Response.json({ error: "One or more selected projects no longer exist." }, { status: 400 });
+  }
   return Response.json({ ok: true });
 });

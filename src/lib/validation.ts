@@ -61,7 +61,11 @@ export const passwordSchema = z
   .refine((v) => v.next === v.confirm, { message: "New passwords do not match", path: ["confirm"] });
 
 export const reorderSchema = z.object({
-  ids: z.array(z.number().int().positive()).max(500),
+  ids: z
+    .array(z.number().int().positive())
+    .min(1, "No projects to reorder")
+    .max(500)
+    .refine((ids) => new Set(ids).size === ids.length, "Duplicate project ids"),
 });
 
 export function firstIssue(error: z.ZodError): string {
