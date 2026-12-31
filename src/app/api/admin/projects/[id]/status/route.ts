@@ -1,3 +1,4 @@
+import { apiRoute } from "@/lib/api";
 import { requireApiAdmin } from "@/lib/auth";
 import { getProjectById, setProjectFlags } from "@/lib/queries";
 
@@ -8,7 +9,7 @@ function parseId(raw: string): number | null {
   return Number.isInteger(id) && id > 0 ? id : null;
 }
 
-export async function POST(request: Request, ctx: { params: Promise<{ id: string }> }) {
+export const POST = apiRoute(async (request: Request, ctx: { params: Promise<{ id: string }> }) => {
   const auth = await requireApiAdmin(request);
   if (auth.error) return auth.error;
   const { id: rawId } = await ctx.params;
@@ -32,4 +33,4 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
 
   const project = await setProjectFlags(id, flags);
   return Response.json({ project });
-}
+});

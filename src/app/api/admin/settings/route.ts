@@ -1,3 +1,4 @@
+import { apiRoute } from "@/lib/api";
 import { requireApiAdmin } from "@/lib/auth";
 import { getSettings, saveSettings } from "@/lib/queries";
 import { normalizeSettings, type Settings } from "@/lib/settings";
@@ -5,7 +6,7 @@ import { isEmail, isHttpUrl } from "@/lib/utils";
 
 export const runtime = "nodejs";
 
-export async function PATCH(request: Request) {
+export const PATCH = apiRoute(async (request: Request) => {
   const auth = await requireApiAdmin(request);
   if (auth.error) return auth.error;
 
@@ -42,4 +43,4 @@ export async function PATCH(request: Request) {
 
   const saved = await saveSettings(next);
   return Response.json({ settings: saved });
-}
+});

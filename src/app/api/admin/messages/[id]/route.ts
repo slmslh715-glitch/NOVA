@@ -1,3 +1,4 @@
+import { apiRoute } from "@/lib/api";
 import { requireApiAdmin } from "@/lib/auth";
 import { deleteMessage, setMessageRead } from "@/lib/queries";
 
@@ -8,7 +9,7 @@ function parseId(raw: string): number | null {
   return Number.isInteger(id) && id > 0 ? id : null;
 }
 
-export async function PATCH(request: Request, ctx: { params: Promise<{ id: string }> }) {
+export const PATCH = apiRoute(async (request: Request, ctx: { params: Promise<{ id: string }> }) => {
   const auth = await requireApiAdmin(request);
   if (auth.error) return auth.error;
   const { id: rawId } = await ctx.params;
@@ -24,9 +25,9 @@ export async function PATCH(request: Request, ctx: { params: Promise<{ id: strin
   const ok = await setMessageRead(id, Boolean(body.read));
   if (!ok) return Response.json({ error: "Message not found." }, { status: 404 });
   return Response.json({ ok: true });
-}
+});
 
-export async function DELETE(request: Request, ctx: { params: Promise<{ id: string }> }) {
+export const DELETE = apiRoute(async (request: Request, ctx: { params: Promise<{ id: string }> }) => {
   const auth = await requireApiAdmin(request);
   if (auth.error) return auth.error;
   const { id: rawId } = await ctx.params;
@@ -35,4 +36,4 @@ export async function DELETE(request: Request, ctx: { params: Promise<{ id: stri
   const ok = await deleteMessage(id);
   if (!ok) return Response.json({ error: "Message not found." }, { status: 404 });
   return Response.json({ ok: true });
-}
+});

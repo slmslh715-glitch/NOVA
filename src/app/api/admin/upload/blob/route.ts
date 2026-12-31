@@ -1,11 +1,12 @@
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
+import { apiRoute } from "@/lib/api";
 import { requireApiAdmin } from "@/lib/auth";
 import { ALLOWED_IMAGE_TYPES, MAX_FILE_BYTES, isUploadPathname } from "@/lib/image";
 import { BLOB_NOT_CONFIGURED_ERROR, uploadMode } from "@/lib/storage";
 
 export const runtime = "nodejs";
 
-export async function POST(request: Request) {
+export const POST = apiRoute(async (request: Request) => {
   const auth = await requireApiAdmin(request);
   if (auth.error) return auth.error;
 
@@ -47,4 +48,4 @@ export async function POST(request: Request) {
     const message = error instanceof Error ? error.message : "Invalid request.";
     return Response.json({ error: message }, { status: 400 });
   }
-}
+});

@@ -1,9 +1,10 @@
+import { apiRoute } from "@/lib/api";
 import { changePassword, createSession, requireApiAdmin, revokeUserSessions, verifyCurrentPassword } from "@/lib/auth";
 import { firstIssue, passwordSchema } from "@/lib/validation";
 
 export const runtime = "nodejs";
 
-export async function POST(request: Request) {
+export const POST = apiRoute(async (request: Request) => {
   const auth = await requireApiAdmin(request);
   if (auth.error) return auth.error;
 
@@ -27,4 +28,4 @@ export async function POST(request: Request) {
   await revokeUserSessions(auth.user.id);
   await createSession(auth.user.id);
   return Response.json({ ok: true });
-}
+});

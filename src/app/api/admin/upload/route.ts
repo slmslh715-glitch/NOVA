@@ -1,10 +1,11 @@
+import { apiRoute } from "@/lib/api";
 import { requireApiAdmin } from "@/lib/auth";
 import { MAX_FILES, MAX_FILE_BYTES, detectImage, notSupportedImage } from "@/lib/image";
 import { BLOB_NOT_CONFIGURED_ERROR, deleteStoredFiles, saveImage, uploadMode } from "@/lib/storage";
 
 export const runtime = "nodejs";
 
-export async function GET(request: Request) {
+export const GET = apiRoute(async (request: Request) => {
   const auth = await requireApiAdmin(request);
   if (auth.error) return auth.error;
 
@@ -13,9 +14,9 @@ export async function GET(request: Request) {
     mode,
     ...(mode === "unavailable" ? { error: BLOB_NOT_CONFIGURED_ERROR } : {}),
   });
-}
+});
 
-export async function POST(request: Request) {
+export const POST = apiRoute(async (request: Request) => {
   const auth = await requireApiAdmin(request);
   if (auth.error) return auth.error;
 
@@ -67,4 +68,4 @@ export async function POST(request: Request) {
     return Response.json({ error: "Upload failed. Try again." }, { status: 500 });
   }
   return Response.json({ urls });
-}
+});

@@ -1,10 +1,11 @@
+import { apiRoute } from "@/lib/api";
 import { requireApiAdmin } from "@/lib/auth";
 import { reorderProjects } from "@/lib/queries";
 import { firstIssue, reorderSchema } from "@/lib/validation";
 
 export const runtime = "nodejs";
 
-export async function POST(request: Request) {
+export const POST = apiRoute(async (request: Request) => {
   const auth = await requireApiAdmin(request);
   if (auth.error) return auth.error;
 
@@ -20,4 +21,4 @@ export async function POST(request: Request) {
   }
   await reorderProjects(parsed.data.ids);
   return Response.json({ ok: true });
-}
+});

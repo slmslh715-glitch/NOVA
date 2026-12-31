@@ -1,5 +1,6 @@
 import { del } from "@vercel/blob";
 import { z } from "zod";
+import { apiRoute } from "@/lib/api";
 import { requireApiAdmin } from "@/lib/auth";
 import { blobHostForStore, discardBlobs, parseStoreId, verifyBlobBatch, type BlobBatchOps } from "@/lib/blobUpload";
 import { MAGIC_HEAD_BYTES, MAX_FILES } from "@/lib/image";
@@ -47,7 +48,7 @@ async function readBlobHead(url: string): Promise<Buffer | null> {
   return Buffer.concat(chunks).subarray(0, MAGIC_HEAD_BYTES);
 }
 
-export async function POST(request: Request) {
+export const POST = apiRoute(async (request: Request) => {
   const auth = await requireApiAdmin(request);
   if (auth.error) return auth.error;
 
@@ -101,4 +102,4 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   }
-}
+});

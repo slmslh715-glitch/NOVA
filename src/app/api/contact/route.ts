@@ -1,10 +1,11 @@
+import { apiRoute } from "@/lib/api";
 import { createMessage } from "@/lib/queries";
 import { clientIp, hitRateLimit } from "@/lib/rateLimit";
 import { contactSchema, firstIssue } from "@/lib/validation";
 
 export const runtime = "nodejs";
 
-export async function POST(request: Request) {
+export const POST = apiRoute(async (request: Request) => {
   const ip = clientIp(request);
   const limit = await hitRateLimit(`contact:${ip}`, 6, 10 * 60 * 1000);
   if (!limit.allowed) {
@@ -41,4 +42,4 @@ export async function POST(request: Request) {
   });
 
   return Response.json({ ok: true, id: message.id }, { status: 201 });
-}
+});

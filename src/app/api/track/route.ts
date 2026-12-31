@@ -1,9 +1,10 @@
+import { apiRoute } from "@/lib/api";
 import { incrementView } from "@/lib/queries";
 import { clientIp, hitRateLimit } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
 
-export async function POST(request: Request) {
+export const POST = apiRoute(async (request: Request) => {
   const limit = await hitRateLimit(`track:${clientIp(request)}`, 60, 60 * 1000);
   if (!limit.allowed) return Response.json({ ok: false }, { status: 429 });
 
@@ -19,4 +20,4 @@ export async function POST(request: Request) {
   }
   await incrementView(slug);
   return Response.json({ ok: true });
-}
+});

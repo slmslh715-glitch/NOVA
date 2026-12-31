@@ -1,10 +1,11 @@
+import { apiRoute } from "@/lib/api";
 import { authenticate, createSession, isSameOrigin } from "@/lib/auth";
 import { clientIp, hitRateLimit, resetRateLimit } from "@/lib/rateLimit";
 import { firstIssue, loginSchema } from "@/lib/validation";
 
 export const runtime = "nodejs";
 
-export async function POST(request: Request) {
+export const POST = apiRoute(async (request: Request) => {
   if (!isSameOrigin(request)) {
     return Response.json({ error: "Request origin not allowed." }, { status: 403 });
   }
@@ -38,4 +39,4 @@ export async function POST(request: Request) {
   await createSession(user.id);
   await resetRateLimit(key);
   return Response.json({ ok: true, username: user.username });
-}
+});

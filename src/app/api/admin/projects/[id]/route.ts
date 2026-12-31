@@ -1,3 +1,4 @@
+import { apiRoute } from "@/lib/api";
 import { requireApiAdmin } from "@/lib/auth";
 import { deleteProject, getProjectById, updateProject } from "@/lib/queries";
 import { slugify } from "@/lib/utils";
@@ -10,7 +11,7 @@ function parseId(raw: string): number | null {
   return Number.isInteger(id) && id > 0 ? id : null;
 }
 
-export async function PATCH(request: Request, ctx: { params: Promise<{ id: string }> }) {
+export const PATCH = apiRoute(async (request: Request, ctx: { params: Promise<{ id: string }> }) => {
   const auth = await requireApiAdmin(request);
   if (auth.error) return auth.error;
   const { id: rawId } = await ctx.params;
@@ -32,9 +33,9 @@ export async function PATCH(request: Request, ctx: { params: Promise<{ id: strin
   const slug = slugify(data.slug || data.title);
   const project = await updateProject(id, { ...data, slug });
   return Response.json({ project });
-}
+});
 
-export async function DELETE(request: Request, ctx: { params: Promise<{ id: string }> }) {
+export const DELETE = apiRoute(async (request: Request, ctx: { params: Promise<{ id: string }> }) => {
   const auth = await requireApiAdmin(request);
   if (auth.error) return auth.error;
   const { id: rawId } = await ctx.params;
@@ -43,4 +44,4 @@ export async function DELETE(request: Request, ctx: { params: Promise<{ id: stri
   const deleted = await deleteProject(id);
   if (!deleted) return Response.json({ error: "Project not found." }, { status: 404 });
   return Response.json({ ok: true });
-}
+});

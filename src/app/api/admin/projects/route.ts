@@ -1,3 +1,4 @@
+import { apiRoute } from "@/lib/api";
 import { requireApiAdmin } from "@/lib/auth";
 import { createProject, listProjects } from "@/lib/queries";
 import { slugify } from "@/lib/utils";
@@ -5,13 +6,13 @@ import { firstIssue, projectSchema } from "@/lib/validation";
 
 export const runtime = "nodejs";
 
-export async function GET(request: Request) {
+export const GET = apiRoute(async (request: Request) => {
   const auth = await requireApiAdmin(request);
   if (auth.error) return auth.error;
   return Response.json({ projects: await listProjects({ includeDrafts: true }) });
-}
+});
 
-export async function POST(request: Request) {
+export const POST = apiRoute(async (request: Request) => {
   const auth = await requireApiAdmin(request);
   if (auth.error) return auth.error;
 
@@ -31,4 +32,4 @@ export async function POST(request: Request) {
 
   const project = await createProject({ ...data, slug: data.slug });
   return Response.json({ project }, { status: 201 });
-}
+});
