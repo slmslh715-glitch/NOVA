@@ -51,7 +51,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       className={`${display.variable} ${body.variable} ${mono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: 'document.documentElement.setAttribute("data-js","on")',
+          }}
+        />
+      </head>
       <body className="flex min-h-full flex-col bg-bg font-sans text-fg">{children}</body>
     </html>
   );

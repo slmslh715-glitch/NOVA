@@ -15,6 +15,7 @@ export function Reveal({
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    document.documentElement.setAttribute("data-js", "on");
     const el = ref.current;
     if (!el) return;
     if (typeof IntersectionObserver === "undefined") {
