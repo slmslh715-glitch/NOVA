@@ -218,19 +218,22 @@ export async function reorderProjects(ids: number[]): Promise<void> {
   await batch(statements, "write");
 }
 
-export async function incrementView(slug: string): Promise<void> {
+export async function incrementView(slug: string): Promise<boolean> {
   const day = new Date().toISOString().slice(0, 10);
-  await batch(
+  const [update] = await batch(
     [
       { sql: "UPDATE projects SET views = views + 1 WHERE slug = ? AND published = 1", args: [slug] },
       {
-        sql: `INSERT INTO daily_views (day, count) VALUES (?, 1)
+        sql: `INSERT INTO daily_views (day, count)
+              SELECT ?, 1
+              WHERE EXISTS (SELECT 1 FROM projects WHERE slug = ? AND published = 1)
               ON CONFLICT(day) DO UPDATE SET count = count + 1`,
-        args: [day],
+        args: [day, slug],
       },
     ],
     "write",
   );
+  return update.rowsAffected > 0;
 }
 
 /* ------------------------------- Settings ------------------------------- */
